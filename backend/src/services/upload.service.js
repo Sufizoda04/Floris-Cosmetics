@@ -113,7 +113,11 @@ async function uploadProductImage(file) {
   return { publicId: result.public_id, url: result.secure_url };
 }
 
+/** Frontend bilan birga tarqatiladigan statik rasmlar (demo katalog) Cloudinary'da emas. */
+const STATIC_IMAGE_PREFIX = 'static:';
+
 async function deleteProductImage(publicId) {
+  if (publicId.startsWith(STATIC_IMAGE_PREFIX)) return;
   await client().uploader.destroy(publicId, { resource_type: 'image' });
 }
 

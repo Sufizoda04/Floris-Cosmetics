@@ -95,7 +95,7 @@ copy .env.example .env    # keyin .env ni to'ldiring (pastdagi jadval)
 npm install
 npm run db:migrate        # jadvallar
 npm run db:seed           # standart sozlamalar + birinchi owner (ADMIN_LOGIN / ADMIN_PASSWORD)
-npm run db:seed:demo      # ixtiyoriy: 3 kategoriya va 5 demo mahsulot
+npm run db:seed:demo      # ixtiyoriy: 3 kategoriya va 5 demo mahsulot (rasmlari frontend/public/images/products da, manzil FRONTEND_URL dan)
 npm run dev               # http://localhost:4000/health
 ```
 
