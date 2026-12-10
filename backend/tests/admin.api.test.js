@@ -17,7 +17,7 @@ if (enabled) {
   process.env.FRONTEND_URL = 'https://shop.floris.test';
   process.env.JWT_SECRET = 'test-jwt-secret-that-is-long-enough-1234567890';
   process.env.APP_TIMEZONE = 'Asia/Seoul';
-  delete process.env.AI_API_KEY;
+  process.env.AI_API_KEY = ''; // bo'sh = tarjima o'chiq (.env dagi kalit o'tmaydi)
 }
 
 const { describe, test, before, after, mock } = require('node:test');

@@ -209,7 +209,7 @@ npm run bot:setup
 Bu buyruq:
 
 - webhook'ni `https://<backend>/webhook/telegram` ga `secret_token` bilan o'rnatadi;
-- `/start`, `/language`, `/market` buyruqlarini 3 tilda ro'yxatdan o'tkazadi;
+- `/start`, `/language`, `/market` buyruqlarini 3 tilda ro'yxatdan o'tkazadi (foydalanuvchi botda yoki Mini App'da til tanlagach, uning chatidagi buyruqlar va "Do'kon" tugmasi o'sha tilga o'tadi);
 - bot tavsifi (bo'sh chatda, Start'dan oldin) va qisqa tavsifni (profil sahifasi) hamma uchun o'zbekcha o'rnatadi — matn `locales/uz.json` → `botProfile` (Telegram ilovasi tili qanday bo'lishidan qat'i nazar);
 - chat menyusidagi "Do'kon" tugmasini Mini App'ga ulaydi.
 

@@ -48,15 +48,12 @@ async function askMarket(ctx) {
   });
 }
 
-/** Har bir chat uchun menyu tugmasini foydalanuvchi tilida o'rnatadi (faqat https Mini App bo'lsa). */
-async function updateChatMenuButton(ctx, lang) {
+/** Shu chatdagi buyruqlar ro'yxati va menyu tugmasi foydalanuvchi tanlagan tilda bo'ladi. */
+async function syncChatLanguage(ctx, lang) {
   try {
-    await ctx.api.setChatMenuButton({
-      chat_id: ctx.chat.id,
-      menu_button: { type: 'web_app', text: t(lang, 'menu.menuButton'), web_app: { url: config.urls.frontend } },
-    });
+    await keyboards.applyChatLanguage(ctx.api, ctx.chat.id, lang, config.urls.frontend);
   } catch (err) {
-    logger.warn({ err: err.message }, 'Menyu tugmasini o\'rnatib bo\'lmadi');
+    logger.warn({ err: err.message }, "Chat buyruqlari/menyu tugmasini o'rnatib bo'lmadi");
   }
 }
 
@@ -97,10 +94,10 @@ async function sendMainMenu(ctx) {
 
   if (shopReady) {
     await replyWithWelcome(ctx, text, extra);
-    await updateChatMenuButton(ctx, lang);
   } else {
     await ctx.reply(text, extra); // lokal (http) manzildagi rasmni Telegram ololmaydi
   }
+  await syncChatLanguage(ctx, lang);
 }
 
 /** Onboarding'ning keyingi qadamini ko'rsatadi. */

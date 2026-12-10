@@ -183,7 +183,25 @@ function notifyAdminsNewReceipt(order) {
   );
 }
 
+/**
+ * Til Mini App'da o'zgartirilganda: botdagi buyruqlar ro'yxati va menyu tugmasi ham shu tilga o'tadi.
+ * @param {{ telegram_id: string, language?: string|null }} user
+ * @returns {Promise<boolean>}
+ */
+async function syncChatLanguage(user) {
+  const bot = getBot();
+  if (!bot || !user?.language) return false;
+  try {
+    await keyboards.applyChatLanguage(bot.api, user.telegram_id, user.language, config.urls.frontend);
+    return true;
+  } catch (err) {
+    logger.warn({ chatId: String(user.telegram_id), description: err.description ?? err.message }, "Chat tilini o'rnatib bo'lmadi");
+    return false;
+  }
+}
+
 module.exports = {
+  syncChatLanguage,
   notifyOrderCreated,
   notifyPaymentApproved,
   notifyPaymentRejected,

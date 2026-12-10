@@ -86,6 +86,32 @@ function adminLinkKeyboard(url) {
   return new InlineKeyboard().url(t('uz', 'admin.openInPanel'), url);
 }
 
+/* --------------------- Buyruqlar ro'yxati va menyu tugmasi --------------------- */
+
+const BOT_COMMANDS = ['start', 'language', 'market'];
+
+function commandsFor(lang) {
+  return BOT_COMMANDS.map((command) => ({ command, description: t(lang, `commands.${command}`) }));
+}
+
+/**
+ * Bitta chat uchun buyruqlar ro'yxati va "Do'kon" menyu tugmasini foydalanuvchi TANLAGAN tilga o'rnatadi.
+ * Chat darajasidagi buyruqlar Telegram ilovasi tiliga qarab o'rnatilganlaridan ustun turadi.
+ * @param {import('grammy').Api} api
+ * @param {number|string} chatId shaxsiy chat = foydalanuvchining telegram_id si
+ * @param {string} lang
+ * @param {string} webAppUrl Mini App manzili (https bo'lmasa menyu tugmasi o'zgartirilmaydi)
+ */
+async function applyChatLanguage(api, chatId, lang, webAppUrl) {
+  await api.setMyCommands(commandsFor(lang), { scope: { type: 'chat', chat_id: chatId } });
+  if (isHttpsUrl(webAppUrl)) {
+    await api.setChatMenuButton({
+      chat_id: chatId,
+      menu_button: { type: 'web_app', text: t(lang, 'menu.menuButton'), web_app: { url: webAppUrl } },
+    });
+  }
+}
+
 module.exports = {
   CALLBACK_PATTERNS,
   isHttpsUrl,
@@ -94,4 +120,6 @@ module.exports = {
   marketKeyboard,
   mainMenuKeyboard,
   adminLinkKeyboard,
+  commandsFor,
+  applyChatLanguage,
 };

@@ -117,8 +117,22 @@ describe('Mini App API (/api/app)', { skip: enabled ? false : 'TEST_DATABASE_URL
     assert.equal(me.body.telegram_id, '5001');
     assert.equal(me.body.language, null);
 
+    telegramCalls.length = 0;
     const updated = await api('PATCH', '/me', { body: { language: 'ru', market: 'UZ' } });
     assert.deepEqual([updated.body.language, updated.body.market], ['ru', 'UZ']);
+
+    // Til o'zgardi: botdagi buyruqlar va menyu tugmasi shu chat uchun ruschaga o'tadi (fonda)
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const commands = telegramCalls.find((c) => c.method === 'setMyCommands');
+    assert.deepEqual(commands?.payload.scope, { type: 'chat', chat_id: '5001' });
+    assert.equal(commands.payload.commands[0].description, 'Главное меню');
+
+    // Til o'zgarmasa Telegram'ga murojaat yo'q
+    telegramCalls.length = 0;
+    await api('PATCH', '/me', { body: { language: 'ru', market: 'KR' } });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    assert.equal(telegramCalls.length, 0);
+    await api('PATCH', '/me', { body: { market: 'UZ' } });
 
     assert.equal((await api('PATCH', '/me', { body: { language: 'ko' } })).status, 400);
     assert.equal((await api('PATCH', '/me', { body: { role: 'owner' } })).status, 400);

@@ -148,7 +148,7 @@ describe('onboarding: til -> bozor -> bosh menyu', () => {
     assert.deepEqual(buttons(msg).map((b) => b.text), ['🇰🇷 По Корее', '🇺🇿 В Узбекистан']);
   });
 
-  test("bozor tanlanadi -> bosh menyu: Mini App tugmasi, valyuta izohi, chat menyu tugmasi", async () => {
+  test("bozor tanlanadi -> bosh menyu: Mini App tugmasi, valyuta izohi, chat menyusi tanlangan tilda", async () => {
     await sendText('/start');
     await pressButton('lang:uz');
     await pressButton('market:UZ');
@@ -167,6 +167,14 @@ describe('onboarding: til -> bozor -> bosh menyu', () => {
     const menuButton = calls.find((c) => c.method === 'setChatMenuButton');
     assert.equal(menuButton.payload.chat_id, 1001);
     assert.equal(menuButton.payload.menu_button.text, "Do'kon");
+
+    // Telegram ilovasi ruscha (language_code: ru), lekin o'zbekcha tanlangan: buyruqlar shu chat uchun o'zbekcha
+    const commands = calls.find((c) => c.method === 'setMyCommands').payload;
+    assert.deepEqual(commands.scope, { type: 'chat', chat_id: 1001 });
+    assert.deepEqual(
+      commands.commands.map((c) => c.description),
+      ['Bosh menyu', "Tilni o'zgartirish", "Bozorni o'zgartirish"]
+    );
   });
 
   test("onboarding tugagan foydalanuvchi /start -> darhol bosh menyu (KR, ₩)", async () => {
@@ -200,6 +208,11 @@ describe("/language, /market va menyu tugmalari", () => {
     assert.equal(users.get('1001').market, 'UZ');
     assert.ok(lastSent().text.includes('Welcome to'));
     assert.equal(buttons(lastSent()).find((b) => b.web_app).text, '🛍 Open the shop');
+    // Chat buyruqlari va menyu tugmasi ham yangi tilga o'tadi
+    const commands = calls.findLast((c) => c.method === 'setMyCommands').payload;
+    assert.deepEqual(commands.scope, { type: 'chat', chat_id: 1001 });
+    assert.equal(commands.commands[0].description, 'Main menu');
+    assert.equal(calls.findLast((c) => c.method === 'setChatMenuButton').payload.menu_button.text, 'Shop');
   });
 
   test('/market: joriy bozor ✓ bilan; KR ga o\'tish', async () => {

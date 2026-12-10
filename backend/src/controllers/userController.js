@@ -9,6 +9,8 @@
 const { z } = require('zod');
 const { ENUMS } = require('../config/default');
 const { phoneSchema } = require('./orderController');
+const notifications = require('../services/notification.service');
+const { runInBackground } = require('../utils/background');
 
 const updateMeSchema = z
   .object({
@@ -38,7 +40,10 @@ async function getMe(req, res) {
 
 async function updateMe(req, res) {
   const changes = updateMeSchema.parse(req.body);
+  const languageChanged = changes.language !== undefined && changes.language !== req.user.language;
   await req.user.update(changes);
+  // Botdagi buyruqlar va menyu tugmasi ham yangi tilga o'tadi (javobni kutdirmaydi)
+  if (languageChanged) runInBackground(() => notifications.syncChatLanguage(req.user), 'chat tili');
   res.json(toPublicUser(req.user));
 }
 

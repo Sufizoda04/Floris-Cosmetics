@@ -140,6 +140,21 @@ describe('adminlarga xabarlar (o\'zbekcha, panelga havola)', () => {
     assert.ok(calls[0].payload.text.includes('FC-000012</b>: yangi chek yuklandi'));
   });
 
+  test("syncChatLanguage: chat buyruqlari va menyu tugmasi foydalanuvchi tilida; xato yiqitmaydi", async () => {
+    assert.equal(await notify.syncChatLanguage(userRu), true);
+    const commands = calls.find((c) => c.method === 'setMyCommands').payload;
+    assert.deepEqual(commands.scope, { type: 'chat', chat_id: '1001' });
+    assert.equal(commands.commands[0].description, 'Главное меню');
+    assert.equal(calls.find((c) => c.method === 'setChatMenuButton').payload.menu_button.text, 'Магазин');
+
+    calls = [];
+    assert.equal(await notify.syncChatLanguage(userNoLang), false);
+    assert.equal(calls.length, 0);
+
+    failFor.add('1001');
+    assert.equal(await notify.syncChatLanguage(userRu), false);
+  });
+
   test("admin ID'lari sozlanmagan yoki noto'g'ri -> 0, xato yo'q", async () => {
     mock.method(Setting, 'getMap', async () => ({ admin_telegram_ids: [] }));
     assert.equal(await notify.notifyAdminsNewOrder(ORDER_UZ), 0);

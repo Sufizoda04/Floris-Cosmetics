@@ -8,10 +8,9 @@ const { Bot } = require('grammy');
 const { config } = require('../config/default');
 const logger = require('../utils/logger');
 const { t, SUPPORTED_LANGUAGES } = require('../utils/i18n');
-const { isHttpsUrl } = require('../utils/keyboards');
+const { isHttpsUrl, commandsFor } = require('../utils/keyboards');
 const { registerBotRoutes } = require('../routes/bot.routes');
 
-const BOT_COMMANDS = ['start', 'language', 'market'];
 const ALLOWED_UPDATES = ['message', 'callback_query'];
 
 /**
@@ -37,10 +36,6 @@ function getBot() {
   if (!config.bot.token) return null;
   if (!instance) instance = createBot({ token: config.bot.token });
   return instance;
-}
-
-function commandsFor(lang) {
-  return BOT_COMMANDS.map((command) => ({ command, description: t(lang, `commands.${command}`) }));
 }
 
 /**
