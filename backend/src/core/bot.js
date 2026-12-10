@@ -44,7 +44,7 @@ function commandsFor(lang) {
 }
 
 /**
- * Server ishga tushganda: buyruqlar ro'yxati va bot tavsiflari (3 tilda), standart menyu tugmasi va webhook.
+ * Server ishga tushganda: buyruqlar ro'yxati (3 tilda), bot tavsiflari (o'zbekcha), standart menyu tugmasi va webhook.
  * Webhook faqat BACKEND_URL va WEBHOOK_SECRET bo'lsa o'rnatiladi.
  * @param {Bot} bot
  */
@@ -53,13 +53,15 @@ async function configureTelegram(bot) {
   logger.info(`Bot: @${bot.botInfo.username}`);
 
   await bot.api.setMyCommands(commandsFor('uz'));
+  // Bo'sh chatda (Start bosilishidan oldin) va profil sahifasida ko'rinadigan matnlar.
+  // Do'kon egasi talabi: hamma uchun o'zbekcha. Tilga xos tavsiflar o'chiriladi (bo'sh satr),
+  // shunda Telegram ilovasi ruscha/inglizcha bo'lsa ham standart (o'zbekcha) matn ko'rinadi.
   await bot.api.setMyDescription(t('uz', 'botProfile.description'));
   await bot.api.setMyShortDescription(t('uz', 'botProfile.shortDescription'));
   for (const lang of SUPPORTED_LANGUAGES) {
     await bot.api.setMyCommands(commandsFor(lang), { language_code: lang });
-    // Bo'sh chatda (Start bosilishidan oldin) va profil sahifasida ko'rinadigan matnlar
-    await bot.api.setMyDescription(t(lang, 'botProfile.description'), { language_code: lang });
-    await bot.api.setMyShortDescription(t(lang, 'botProfile.shortDescription'), { language_code: lang });
+    await bot.api.setMyDescription('', { language_code: lang });
+    await bot.api.setMyShortDescription('', { language_code: lang });
   }
 
   if (isHttpsUrl(config.urls.frontend)) {

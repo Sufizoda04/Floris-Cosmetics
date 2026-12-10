@@ -280,16 +280,21 @@ describe('himoya va chidamlilik', () => {
     assert.equal(calls.find((c) => c.method === 'sendPhoto').payload.photo, 'WELCOME_FILE_ID');
   });
 
-  test('configureTelegram: tavsif (≤512) va qisqa tavsif (≤120) standart + 3 tilda', async () => {
+  test("configureTelegram: tavsif (≤512) va qisqa tavsif (≤120) hamma uchun o'zbekcha", async () => {
     await configureTelegram(bot);
     const descriptions = calls.filter((c) => c.method === 'setMyDescription').map((c) => c.payload);
     const shorts = calls.filter((c) => c.method === 'setMyShortDescription').map((c) => c.payload);
     assert.deepEqual(descriptions.map((d) => d.language_code), [undefined, 'uz', 'ru', 'en']);
     assert.deepEqual(shorts.map((d) => d.language_code), [undefined, 'uz', 'ru', 'en']);
-    // Telegram uzunlikni UTF-16 birliklarida sanaydi (JS string length ham shunday)
-    for (const d of descriptions) assert.ok(d.description.length > 0 && d.description.length <= 512);
-    for (const d of shorts) assert.ok(d.short_description.length > 0 && d.short_description.length <= 120);
-    assert.ok(descriptions.find((d) => d.language_code === 'ru').description.includes('корейской косметики'));
+
+    // Standart (tilsiz) tavsif o'zbekcha; Telegram uzunlikni UTF-16 birliklarida sanaydi (JS length ham shunday)
+    const [main, ...perLanguage] = descriptions;
+    const [mainShort, ...perLanguageShort] = shorts;
+    assert.ok(main.description.includes("Koreya kosmetikasi do'koni") && main.description.length <= 512);
+    assert.ok(mainShort.short_description.length > 0 && mainShort.short_description.length <= 120);
+    // Tilga xos tavsiflar o'chiriladi: ruscha/inglizcha Telegram'da ham o'zbekcha matn ko'rinadi
+    assert.ok(perLanguage.every((d) => d.description === ''));
+    assert.ok(perLanguageShort.every((d) => d.short_description === ''));
     assert.equal(calls.filter((c) => c.method === 'setMyProfilePhoto').length, 0, "avatar faqat bot:setup -- --avatar bilan");
   });
 

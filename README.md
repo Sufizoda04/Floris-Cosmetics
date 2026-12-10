@@ -210,7 +210,7 @@ Bu buyruq:
 
 - webhook'ni `https://<backend>/webhook/telegram` ga `secret_token` bilan o'rnatadi;
 - `/start`, `/language`, `/market` buyruqlarini 3 tilda ro'yxatdan o'tkazadi;
-- bot tavsifi (bo'sh chatda, Start'dan oldin) va qisqa tavsifni (profil sahifasi) 3 tilda o'rnatadi — matnlar `locales/*.json` → `botProfile`;
+- bot tavsifi (bo'sh chatda, Start'dan oldin) va qisqa tavsifni (profil sahifasi) hamma uchun o'zbekcha o'rnatadi — matn `locales/uz.json` → `botProfile` (Telegram ilovasi tili qanday bo'lishidan qat'i nazar);
 - chat menyusidagi "Do'kon" tugmasini Mini App'ga ulaydi.
 
 Bot avatarini ham qo'yish uchun (faqat kerak bo'lganda: har safar profilga yangi rasm qo'shiladi):
