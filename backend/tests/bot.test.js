@@ -11,7 +11,7 @@ process.env.FRONTEND_URL = 'https://shop.floris.test';
 const { describe, test, beforeEach, mock } = require('node:test');
 const assert = require('node:assert/strict');
 const { User } = require('../src/models');
-const { createBot } = require('../src/core/bot');
+const { createBot, configureTelegram } = require('../src/core/bot');
 const keyboards = require('../src/utils/keyboards');
 
 const BOT_INFO = {
@@ -32,6 +32,7 @@ let users;
 let calls;
 let bot;
 let updateId;
+let failPhoto;
 
 function fakeUser(fields) {
   return {
@@ -49,6 +50,7 @@ beforeEach(() => {
   users = new Map();
   calls = [];
   updateId = 1;
+  failPhoto = false;
 
   mock.restoreAll();
   mock.method(User, 'findOrCreate', async ({ where, defaults }) => {
@@ -62,10 +64,16 @@ beforeEach(() => {
   bot = createBot({ token: '123456:TEST_TOKEN_not_real_xxxxxxxxxxxxxxxx', botInfo: BOT_INFO });
   bot.api.config.use(async (prev, method, payload) => {
     calls.push({ method, payload });
+    if (method === 'sendPhoto' && failPhoto) {
+      return { ok: false, error_code: 400, description: 'Bad Request: wrong file identifier/HTTP URL specified' };
+    }
+    const chat = { id: payload.chat_id, type: 'private' };
     const result =
       method === 'sendMessage'
-        ? { message_id: calls.length, date: 0, chat: { id: payload.chat_id, type: 'private' }, text: payload.text }
-        : true;
+        ? { message_id: calls.length, date: 0, chat, text: payload.text }
+        : method === 'sendPhoto'
+          ? { message_id: calls.length, date: 0, chat, caption: payload.caption, photo: [{ file_id: 'SMALL' }, { file_id: 'WELCOME_FILE_ID' }] }
+          : true;
     return { ok: true, result };
   });
 });
@@ -100,8 +108,12 @@ async function pressButton(data, sender = from()) {
   });
 }
 
-const sent = () => calls.filter((c) => c.method === 'sendMessage');
-const lastSent = () => sent().at(-1).payload;
+/** Foydalanuvchiga yuborilgan xabarlar (matn yoki rasm); rasm izohi `text` sifatida qaytadi. */
+const sent = () => calls.filter((c) => c.method === 'sendMessage' || c.method === 'sendPhoto');
+const lastSent = () => {
+  const { payload } = sent().at(-1);
+  return { ...payload, text: payload.text ?? payload.caption };
+};
 const buttons = (payload) => payload.reply_markup.inline_keyboard.flat();
 const callbackData = (payload) => buttons(payload).map((b) => b.callback_data).filter(Boolean);
 
@@ -236,6 +248,49 @@ describe('himoya va chidamlilik', () => {
       throw new Error('DB ishlamayapti');
     });
     await assert.doesNotReject(() => sendText('/start'));
+  });
+
+  test("bosh menyu kutib olish rasmi bilan: URL, keyin file_id; rasm o'tmasa matn yuboriladi", async () => {
+    users.set('1001', fakeUser({ telegram_id: '1001', language: 'uz', market: 'UZ' }));
+
+    // Rasm yuborilmasa: xuddi shu matn oddiy xabar bo'lib ketadi, kesh tozalanadi
+    failPhoto = true;
+    await sendText('/start');
+    const failed = calls.find((c) => c.method === 'sendPhoto');
+    const fallback = calls.find((c) => c.method === 'sendMessage');
+    assert.ok(fallback, 'matnli xabar yuborilishi kerak');
+    assert.equal(fallback.payload.text, failed.payload.caption);
+    assert.ok(buttons(fallback.payload).some((b) => b.web_app));
+
+    // Kesh bo'sh: rasm URL orqali, izohda kutib olish matni va chaqiruv
+    failPhoto = false;
+    calls = [];
+    await sendText('/start');
+    const first = calls.find((c) => c.method === 'sendPhoto').payload;
+    assert.equal(first.photo, 'https://shop.floris.test/images/welcome.jpg');
+    assert.equal(first.parse_mode, 'HTML');
+    assert.ok(first.caption.includes('Floris Cosmetics'));
+    assert.ok(first.caption.endsWith('Xarid qilish uchun pastdagi tugmani bosing 👇'));
+    assert.ok(buttons(first).some((b) => b.web_app));
+    assert.equal(calls.filter((c) => c.method === 'sendMessage').length, 0);
+
+    // Keyingi safar Telegram'dagi file_id ishlatiladi (rasm qayta yuklab olinmaydi)
+    calls = [];
+    await sendText('/start');
+    assert.equal(calls.find((c) => c.method === 'sendPhoto').payload.photo, 'WELCOME_FILE_ID');
+  });
+
+  test('configureTelegram: tavsif (≤512) va qisqa tavsif (≤120) standart + 3 tilda', async () => {
+    await configureTelegram(bot);
+    const descriptions = calls.filter((c) => c.method === 'setMyDescription').map((c) => c.payload);
+    const shorts = calls.filter((c) => c.method === 'setMyShortDescription').map((c) => c.payload);
+    assert.deepEqual(descriptions.map((d) => d.language_code), [undefined, 'uz', 'ru', 'en']);
+    assert.deepEqual(shorts.map((d) => d.language_code), [undefined, 'uz', 'ru', 'en']);
+    // Telegram uzunlikni UTF-16 birliklarida sanaydi (JS string length ham shunday)
+    for (const d of descriptions) assert.ok(d.description.length > 0 && d.description.length <= 512);
+    for (const d of shorts) assert.ok(d.short_description.length > 0 && d.short_description.length <= 120);
+    assert.ok(descriptions.find((d) => d.language_code === 'ru').description.includes('корейской косметики'));
+    assert.equal(calls.filter((c) => c.method === 'setMyProfilePhoto').length, 0, "avatar faqat bot:setup -- --avatar bilan");
   });
 
   test("FRONTEND_URL https bo'lmasa Mini App tugmasi qo'yilmaydi", () => {

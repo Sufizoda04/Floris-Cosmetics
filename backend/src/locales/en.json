@@ -13,7 +13,8 @@
     "hintUZ": "Prices in sum, cargo is included in the price. Delivery by cargo flights."
   },
   "menu": {
-    "welcome": "🌸 Welcome to <b>Floris Cosmetics</b>!\nKorean cosmetics.\n\n{market}\n{hint}",
+    "welcome": "🌸 Welcome to <b>Floris Cosmetics</b>!\n\nKorea's most-loved beauty — original products, straight from Korea.\n\n✨ Authentic brands only\n💳 Easy payment: upload your receipt and we confirm it\n🚚 Track your order right here in this bot\n\n{market}\n{hint}",
+    "cta": "Tap the button below to open the shop 👇",
     "openShop": "🛍 Open the shop",
     "menuButton": "Shop",
     "changeLanguage": "🌐 Language",
@@ -88,5 +89,9 @@
     "itemsCount": "Items",
     "weightKg": "Total weight (kg)",
     "amountTotal": "Total amount (sum)"
+  },
+  "botProfile": {
+    "description": "🌸 Floris Cosmetics — a Korean cosmetics shop.\n\nAuthentic K-beauty: skincare, makeup and haircare, straight from Korea.\n\n🇰🇷 Within Korea: prices in won, delivery via 택배\n🇺🇿 To Uzbekistan: prices in sum, cargo included in the price\n\nTap the button below to get started.",
+    "shortDescription": "Authentic Korean cosmetics 🌸 Delivery within Korea and to Uzbekistan. Order right here in this bot."
   }
 }

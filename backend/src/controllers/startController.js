@@ -60,19 +60,47 @@ async function updateChatMenuButton(ctx, lang) {
   }
 }
 
+/** Kutib olish rasmi Mini App'ning statik fayli (frontend/public/images/welcome.jpg). */
+const WELCOME_IMAGE_PATH = '/images/welcome.jpg';
+
+/** Telegram rasmni bir marta yuklab olgach, keyingi safar file_id bilan yuboriladi (instansiya ichida). */
+let welcomePhotoId = null;
+
+/** Bosh menyu rasm bilan; rasmni yuborib bo'lmasa xuddi shu matn oddiy xabar bo'lib ketadi. */
+async function replyWithWelcome(ctx, text, extra) {
+  try {
+    const message = await ctx.replyWithPhoto(welcomePhotoId ?? `${config.urls.frontend}${WELCOME_IMAGE_PATH}`, {
+      ...extra,
+      caption: text,
+    });
+    welcomePhotoId = message?.photo?.at(-1)?.file_id ?? welcomePhotoId;
+  } catch (err) {
+    welcomePhotoId = null;
+    logger.warn({ err: err.message }, "Kutib olish rasmini yuborib bo'lmadi, matn yuborildi");
+    await ctx.reply(text, extra);
+  }
+}
+
 async function sendMainMenu(ctx) {
   const lang = userLanguage(ctx);
   const { market } = ctx.dbUser;
   const shopReady = keyboards.isHttpsUrl(config.urls.frontend);
 
-  let text = t(lang, 'menu.welcome', {
-    market: t(lang, `market.${market}`),
-    hint: t(lang, `market.hint${market}`),
-  });
-  if (!shopReady) text += `\n\n${t(lang, 'menu.shopUnavailable')}`;
+  const text = [
+    t(lang, 'menu.welcome', {
+      market: t(lang, `market.${market}`),
+      hint: t(lang, `market.hint${market}`),
+    }),
+    t(lang, shopReady ? 'menu.cta' : 'menu.shopUnavailable'),
+  ].join('\n\n');
+  const extra = { ...HTML, reply_markup: keyboards.mainMenuKeyboard(lang, config.urls.frontend) };
 
-  await ctx.reply(text, { ...HTML, reply_markup: keyboards.mainMenuKeyboard(lang, config.urls.frontend) });
-  if (shopReady) await updateChatMenuButton(ctx, lang);
+  if (shopReady) {
+    await replyWithWelcome(ctx, text, extra);
+    await updateChatMenuButton(ctx, lang);
+  } else {
+    await ctx.reply(text, extra); // lokal (http) manzildagi rasmni Telegram ololmaydi
+  }
 }
 
 /** Onboarding'ning keyingi qadamini ko'rsatadi. */

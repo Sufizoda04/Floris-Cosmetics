@@ -13,7 +13,8 @@
     "hintUZ": "Narxlar so'mda, kargo narxga kiritilgan. Yetkazish kargo reyslari orqali."
   },
   "menu": {
-    "welcome": "🌸 <b>Floris Cosmetics</b> ga xush kelibsiz!\nKoreya kosmetikasi.\n\n{market}\n{hint}",
+    "welcome": "🌸 <b>Floris Cosmetics</b> ga xush kelibsiz!\n\nKoreyaning eng sevimli kosmetikasi — original mahsulotlar, to'g'ridan-to'g'ri Koreyadan.\n\n✨ Faqat original brendlar\n💳 Qulay to'lov: chekni yuklaysiz, biz tasdiqlaymiz\n🚚 Buyurtma holatini shu botda kuzatasiz\n\n{market}\n{hint}",
+    "cta": "Xarid qilish uchun pastdagi tugmani bosing 👇",
     "openShop": "🛍 Do'konni ochish",
     "menuButton": "Do'kon",
     "changeLanguage": "🌐 Til",
@@ -88,5 +89,9 @@
     "itemsCount": "Mahsulotlar soni",
     "weightKg": "Umumiy og'irlik (kg)",
     "amountTotal": "Umumiy summa (so'm)"
+  },
+  "botProfile": {
+    "description": "🌸 Floris Cosmetics — Koreya kosmetikasi do'koni.\n\nOriginal K-beauty mahsulotlari: teri parvarishi, makiyaj va soch parvarishi — to'g'ridan-to'g'ri Koreyadan.\n\n🇰🇷 Koreya ichida: narxlar vonda, 택배 orqali yetkazish\n🇺🇿 O'zbekistonga: narxlar so'mda, kargo narxga kiritilgan\n\nBoshlash uchun pastdagi tugmani bosing.",
+    "shortDescription": "Original Koreya kosmetikasi 🌸 Koreya ichida va O'zbekistonga yetkazib berish. Buyurtma — shu botda."
   }
 }

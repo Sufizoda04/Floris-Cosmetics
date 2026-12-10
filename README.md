@@ -210,9 +210,19 @@ Bu buyruq:
 
 - webhook'ni `https://<backend>/webhook/telegram` ga `secret_token` bilan o'rnatadi;
 - `/start`, `/language`, `/market` buyruqlarini 3 tilda ro'yxatdan o'tkazadi;
+- bot tavsifi (bo'sh chatda, Start'dan oldin) va qisqa tavsifni (profil sahifasi) 3 tilda o'rnatadi — matnlar `locales/*.json` → `botProfile`;
 - chat menyusidagi "Do'kon" tugmasini Mini App'ga ulaydi.
 
-Lokal yoki doimiy serverda (`npm start`) bu ishni server ishga tushganda o'zi qiladi.
+Bot avatarini ham qo'yish uchun (faqat kerak bo'lganda: har safar profilga yangi rasm qo'shiladi):
+
+```powershell
+npm run bot:setup -- --avatar              # frontend/public/images/logo.jpg
+npm run bot:setup -- --avatar=boshqa.jpg   # boshqa JPG
+```
+
+Lokal yoki doimiy serverda (`npm start`) bu ishni server ishga tushganda o'zi qiladi (avatardan tashqari).
+
+**Kutib olish rasmi:** bosh menyu (`/start`) `frontend/public/images/welcome.jpg` rasmi bilan yuboriladi, matni `menu.welcome` + `menu.cta`. Rasmni almashtirish uchun shu faylni yangisi bilan almashtirib deploy qiling. Bo'sh chatdagi tavsif rasmini (640×360) Bot API qo'ya olmaydi: uni BotFather'da `/mybots` → bot → **Edit Bot** → **Edit Description Picture** orqali yuklang.
 
 BotFather'da qilinadigan ishlar:
 
