@@ -125,7 +125,7 @@
   "receipt": {
     "upload": "Chekni yuklash",
     "uploading": "Yuklanmoqda…",
-    "hint": "Rasm (JPG, PNG, HEIC) yoki PDF, 10 MB gacha",
+    "hint": "Rasm (JPG, PNG, HEIC) yoki PDF, 4 MB gacha",
     "sent": "Chek yuborildi, tekshirilmoqda"
   },
   "orders": {
@@ -168,7 +168,7 @@
     "ORDER_NOT_FOUND": "Buyurtma topilmadi.",
     "RECEIPT_NOT_ALLOWED": "Bu buyurtma uchun chek allaqachon yuborilgan.",
     "RECEIPT_REQUIRED": "Chek faylini tanlang.",
-    "FILE_TOO_LARGE": "Fayl juda katta (10 MB gacha).",
+    "FILE_TOO_LARGE": "Fayl juda katta (4 MB gacha).",
     "INVALID_FILE_TYPE": "Faqat rasm yoki PDF yuklash mumkin.",
     "UPLOAD_NOT_CONFIGURED": "Chek yuklash vaqtincha ishlamayapti. Keyinroq «Buyurtmalar» bo'limidan qayta urinib ko'ring.",
     "UPLOAD_FAILED": "Faylni yuklab bo'lmadi. Qayta urinib ko'ring.",

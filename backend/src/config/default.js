@@ -78,15 +78,8 @@ const telegramIdList = z.preprocess(
 );
 
 /** Production'da bo'lishi shart bo'lgan o'zgaruvchilar (dev'da bo'lmasa, tegishli funksiya ishlamaydi). */
-const REQUIRED_IN_PRODUCTION = [
-  'BACKEND_URL',
-  'BOT_TOKEN',
-  'WEBHOOK_SECRET',
-  'JWT_SECRET',
-  'CLOUDINARY_CLOUD_NAME',
-  'CLOUDINARY_API_KEY',
-  'CLOUDINARY_API_SECRET',
-];
+// Cloudinary ixtiyoriy: bo'lmasa rasm va chek yuklash "sozlanmagan" xabarini beradi, qolgani ishlaydi
+const REQUIRED_IN_PRODUCTION = ['BACKEND_URL', 'BOT_TOKEN', 'WEBHOOK_SECRET', 'JWT_SECRET'];
 
 const envSchema = z
   .object({
@@ -161,6 +154,8 @@ const config = Object.freeze({
   env: env.NODE_ENV,
   isProduction: env.NODE_ENV === 'production',
   isTest: env.NODE_ENV === 'test',
+  // Vercel funksiyasi ichida (har so'rov alohida ishga tushadi)
+  serverless: Boolean(process.env.VERCEL),
   port: env.PORT,
   logLevel: env.LOG_LEVEL,
   timezone: env.APP_TIMEZONE,

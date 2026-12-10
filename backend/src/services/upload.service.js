@@ -25,7 +25,8 @@ const RECEIPT_MIME_TYPES = Object.freeze([
   'application/pdf',
 ]);
 const IMAGE_MIME_TYPES = Object.freeze(['image/jpeg', 'image/png', 'image/webp']);
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+// Vercel funksiyasiga so'rov 4.5 MB dan oshmaydi; frontend rasmlarni yuklashdan oldin siqadi
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 let configured = false;
 

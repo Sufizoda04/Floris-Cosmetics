@@ -4,17 +4,17 @@ import { useRef, useState } from 'react';
 import { ApiError, appApi, type Order } from '@/lib/api';
 import { useTranslation } from '@/hooks/useTranslation';
 import { haptic } from '@/hooks/useTelegram';
+import { MAX_UPLOAD_BYTES, compressImage } from '@/lib/image';
 import { Button } from '@/components/ui/Button';
 
 const ACCEPT = 'image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf';
-const MAX_BYTES = 10 * 1024 * 1024;
 
 interface ReceiptUploadProps {
   orderId: number;
   onUploaded: (order: Order) => void;
 }
 
-/** To'lov chekini tanlash va yuklash (rasm yoki PDF, 10 MB gacha). */
+/** To'lov chekini tanlash va yuklash (rasm siqiladi; PDF 4 MB gacha). */
 export function ReceiptUpload({ orderId, onUploaded }: ReceiptUploadProps) {
   const { t, errorText } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -24,13 +24,14 @@ export function ReceiptUpload({ orderId, onUploaded }: ReceiptUploadProps) {
   async function handleFile(file: File | undefined) {
     if (!file) return;
     setError(null);
-    if (file.size > MAX_BYTES) {
-      setError(errorText('FILE_TOO_LARGE'));
-      return;
-    }
     setUploading(true);
     try {
-      const order = await appApi.uploadReceipt(orderId, file);
+      const prepared = await compressImage(file);
+      if (prepared.size > MAX_UPLOAD_BYTES) {
+        setError(errorText('FILE_TOO_LARGE'));
+        return;
+      }
+      const order = await appApi.uploadReceipt(orderId, prepared);
       haptic('success');
       onUploaded(order);
     } catch (err) {

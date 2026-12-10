@@ -1,7 +1,8 @@
 'use strict';
 
 /**
- * Express server.
+ * Express server. Lokal/oddiy serverda `node src/index.js` bilan ishlaydi,
+ * Vercel'da esa shu fayl eksport qilgan `app` bitta funksiya sifatida ishga tushadi.
  * Xavfsizlik middleware'lari, /health, Mini App API (/api/app), Telegram webhook,
  * Admin API (/api/admin) va markaziy xatolik ishlovchisi.
  */
@@ -22,7 +23,7 @@ require('./models');
 
 const app = express();
 
-app.set('trust proxy', 1); // Render proksi ortida ishlaydi
+app.set('trust proxy', 1); // Vercel/Render proksi ortida ishlaydi
 app.use(helmet());
 app.use(cors({ origin: config.urls.frontend }));
 app.use(express.json({ limit: '1mb' }));
@@ -54,6 +55,10 @@ if (bot && config.bot.webhookSecret) {
   );
 } else {
   logger.warn("BOT_TOKEN yoki WEBHOOK_SECRET yo'q: webhook marshruti ulanmadi");
+}
+
+if (!require('./services/upload.service').isConfigured()) {
+  logger.warn("Cloudinary sozlanmagan: rasm va chek yuklash o'chirilgan");
 }
 
 app.use(notFoundHandler);
@@ -89,4 +94,5 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app };
+// Vercel Express kirish nuqtasi: module.exports = app
+module.exports = app;

@@ -128,7 +128,7 @@ describe('Admin API (/api/admin)', { skip: enabled ? false : 'TEST_DATABASE_URL 
     mock.method(upload, 'deleteProductImage', async () => undefined);
     mock.method(upload, 'getReceiptUrl', (publicId, format) => `https://api.cloudinary.com/v1_1/demo/image/download?public_id=${publicId}&format=${format}&signed=1`);
 
-    const { app } = require('../src/index');
+    const app = require('../src/index');
     server = app.listen(0);
     await new Promise((resolve) => server.once('listening', resolve));
     baseUrl = `http://127.0.0.1:${server.address().port}/api/admin`;

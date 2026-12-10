@@ -125,7 +125,7 @@
   "receipt": {
     "upload": "Upload receipt",
     "uploading": "Uploading…",
-    "hint": "Photo (JPG, PNG, HEIC) or PDF, up to 10 MB",
+    "hint": "Photo (JPG, PNG, HEIC) or PDF, up to 4 MB",
     "sent": "Receipt sent, under review"
   },
   "orders": {
@@ -168,7 +168,7 @@
     "ORDER_NOT_FOUND": "Order not found.",
     "RECEIPT_NOT_ALLOWED": "A receipt for this order has already been sent.",
     "RECEIPT_REQUIRED": "Choose a receipt file.",
-    "FILE_TOO_LARGE": "The file is too large (up to 10 MB).",
+    "FILE_TOO_LARGE": "The file is too large (up to 4 MB).",
     "INVALID_FILE_TYPE": "Only a photo or PDF can be uploaded.",
     "UPLOAD_NOT_CONFIGURED": "Receipt upload is temporarily unavailable. Please try again later from the «Orders» tab.",
     "UPLOAD_FAILED": "The file could not be uploaded. Please try again.",

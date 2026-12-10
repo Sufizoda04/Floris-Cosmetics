@@ -93,7 +93,7 @@ describe('Mini App API (/api/app)', { skip: enabled ? false : 'TEST_DATABASE_URL
     const upload = require('../src/services/upload.service');
     mock.method(upload, 'uploadReceipt', async (file, { orderId }) => ({ publicId: `floris/receipts/order-${orderId}-test`, format: 'png' }));
 
-    const { app } = require('../src/index');
+    const app = require('../src/index');
     server = app.listen(0);
     await new Promise((resolve) => server.once('listening', resolve));
     baseUrl = `http://127.0.0.1:${server.address().port}/api/app`;

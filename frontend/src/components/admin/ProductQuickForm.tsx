@@ -21,10 +21,12 @@ import { adminError, adminText, cn, pickLocalized } from '@/lib/utils';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea } from '@/components/ui/Input';
+import { MAX_UPLOAD_BYTES, compressImage } from '@/lib/image';
 
 const TABS: Language[] = ['uz', 'ru', 'en'];
 const MAX_IMAGES = 8;
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
+// Asl fayl katta bo'lishi mumkin: yuklashdan oldin siqiladi (natija 4 MB dan oshmasligi kerak)
+const MAX_ORIGINAL_BYTES = 30 * 1024 * 1024;
 
 type NumberField = 'price_krw' | 'weight_g' | 'stock' | 'manual_price_uzs';
 type FieldErrors = Partial<Record<'name' | 'brand' | NumberField, string>>;
@@ -110,7 +112,7 @@ export function ProductQuickForm({ open, product, categories, brands, features, 
 
   function pickFiles(files: FileList | null) {
     if (!files) return;
-    const accepted = [...files].filter((file) => file.type.startsWith('image/') && file.size <= MAX_FILE_BYTES);
+    const accepted = [...files].filter((file) => file.type.startsWith('image/') && file.size <= MAX_ORIGINAL_BYTES);
     if (accepted.length < files.length) setMessage({ tone: 'error', text: adminError('INVALID_FILE_TYPE') });
     setNewFiles((previous) => [...previous, ...accepted].slice(0, MAX_IMAGES - images.length));
     if (fileInput.current) fileInput.current.value = '';
@@ -205,7 +207,12 @@ export function ProductQuickForm({ open, product, categories, brands, features, 
       let warning: string | undefined;
       if (newFiles.length > 0) {
         try {
-          saved = await adminApi.uploadImages(saved.id, newFiles);
+          // Har bir rasm alohida so'rovda (Vercel'da bitta so'rov 4.5 MB gacha)
+          for (const original of newFiles) {
+            const file = await compressImage(original);
+            if (file.size > MAX_UPLOAD_BYTES) throw new ApiError('FILE_TOO_LARGE', 'File too large', 413);
+            saved = await adminApi.uploadImages(saved.id, [file]);
+          }
         } catch (err) {
           warning = adminText('productForm.photosFailed', { reason: adminError(err instanceof ApiError ? err.code : null) });
         }

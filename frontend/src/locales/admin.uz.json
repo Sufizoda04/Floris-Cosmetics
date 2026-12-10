@@ -221,7 +221,7 @@
     "IMAGE_NOT_FOUND": "Rasm topilmadi",
     "TOO_MANY_IMAGES": "Bitta mahsulotga 8 tagacha rasm qo'shish mumkin",
     "INVALID_FILE_TYPE": "Faqat JPG, PNG yoki WEBP rasm",
-    "FILE_TOO_LARGE": "Fayl juda katta (10 MB gacha)",
+    "FILE_TOO_LARGE": "Fayl juda katta (4 MB gacha)",
     "IMAGES_REQUIRED": "Rasm tanlanmagan",
     "UPLOAD_NOT_CONFIGURED": "Fayl yuklash sozlanmagan (Cloudinary)",
     "UPLOAD_FAILED": "Faylni yuklab bo'lmadi",

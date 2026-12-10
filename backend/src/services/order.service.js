@@ -16,6 +16,7 @@ const { sequelize, Product, Order, OrderItem, Payment, Batch, Setting, User, Adm
 const pricing = require('./pricing.service');
 const upload = require('./upload.service');
 const notify = require('./notification.service');
+const { runInBackground } = require('../utils/background');
 const { AppError } = require('../middlewares/error.middleware');
 
 const RECEIPT_ALLOWED_STATUSES = ['pending', 'rejected'];
@@ -209,8 +210,10 @@ async function createOrder(user, input) {
   });
 
   const order = await findUserOrder(user, orderId);
-  void notify.notifyOrderCreated(order, user);
-  void notify.notifyAdminsNewOrder(order);
+  runInBackground(async () => {
+    await notify.notifyOrderCreated(order, user);
+    await notify.notifyAdminsNewOrder(order);
+  }, 'yangi buyurtma xabarlari');
   return toPublicOrder(order);
 }
 
@@ -254,7 +257,7 @@ async function attachReceipt(user, orderId, file) {
   });
 
   const updated = await findUserOrder(user, order.id);
-  void notify.notifyAdminsNewReceipt(updated);
+  runInBackground(() => notify.notifyAdminsNewReceipt(updated), 'yangi chek xabari');
   return toPublicOrder(updated);
 }
 
@@ -462,7 +465,7 @@ async function approvePayment(admin, orderId, { force = false } = {}) {
   });
 
   const order = await findOrderForAdmin(orderId);
-  void notify.notifyPaymentApproved(order, order.user);
+  runInBackground(() => notify.notifyPaymentApproved(order, order.user), "to'lov tasdig'i xabari");
   return toAdminOrder(order);
 }
 
@@ -481,7 +484,7 @@ async function rejectPayment(admin, orderId, reason) {
   });
 
   const order = await findOrderForAdmin(orderId);
-  void notify.notifyPaymentRejected(order, order.user, reason);
+  runInBackground(() => notify.notifyPaymentRejected(order, order.user, reason), 'rad etish xabari');
   return toAdminOrder(order);
 }
 
@@ -524,7 +527,7 @@ async function updateDelivery(orderId, { delivery_status: status, tracking_numbe
   });
 
   const order = await findOrderForAdmin(orderId);
-  if (shippedNow) void notify.notifyOrderShipped(order, order.user);
+  if (shippedNow) runInBackground(() => notify.notifyOrderShipped(order, order.user), "jo'natish xabari");
   return toAdminOrder(order);
 }
 

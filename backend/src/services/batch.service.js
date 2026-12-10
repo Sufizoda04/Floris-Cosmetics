@@ -14,6 +14,7 @@ const logger = require('../utils/logger');
 const { sequelize, Batch, Order, OrderItem, User } = require('../models');
 const { AppError } = require('../middlewares/error.middleware');
 const notify = require('./notification.service');
+const { runInBackground } = require('../utils/background');
 
 const NEXT_STATUS = Object.freeze({ collecting: 'shipped', shipped: 'arrived', arrived: 'distributed' });
 const ORDER_STATUS_FOR_BATCH = Object.freeze({ shipped: 'shipped', arrived: 'arrived', distributed: 'handed_over' });
@@ -189,9 +190,9 @@ async function addOrders(batchId, orderIds) {
 
   const batch = await findBatch(batchId);
   const orders = await Order.findAll({ where: { id: added }, include: [{ model: User, as: 'user' }] });
-  void (async () => {
+  runInBackground(async () => {
     for (const order of orders) await notify.notifyBatchAssigned(batch, order, order.user);
-  })().catch((err) => logger.error({ err }, "Reysga qo'shish xabarlarida xatolik"));
+  }, "reysga qo'shish xabarlari");
 
   return getBatchDetail(batchId);
 }
@@ -238,10 +239,10 @@ async function advanceStatus(batchId, expectedNext) {
 
   const batch = await findBatch(batchId);
   const orders = await Order.findAll({ where: { id: changedIds }, include: [{ model: User, as: 'user' }], order: [['id', 'ASC']] });
-  void notify
-    .notifyBatchStatus(batch, orders)
-    .then((result) => logger.info({ batchId, status, ...result }, 'Reys holati xabarlari yuborildi'))
-    .catch((err) => logger.error({ err }, 'Reys holati xabarlarida xatolik'));
+  runInBackground(async () => {
+    const result = await notify.notifyBatchStatus(batch, orders);
+    logger.info({ batchId, status, ...result }, 'Reys holati xabarlari yuborildi');
+  }, 'reys holati xabarlari');
 
   return { ...(await getBatchDetail(batchId)), notified: changedIds.length };
 }

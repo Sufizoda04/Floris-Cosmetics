@@ -69,7 +69,7 @@ function errorHandler(err, req, res, next) {
 
   // multer (fayl yuklash) xatolari
   if (err instanceof MulterError) {
-    if (err.code === 'LIMIT_FILE_SIZE') return send(res, 413, 'FILE_TOO_LARGE', 'Fayl hajmi juda katta (10 MB gacha)');
+    if (err.code === 'LIMIT_FILE_SIZE') return send(res, 413, 'FILE_TOO_LARGE', 'Fayl hajmi juda katta (4 MB gacha)');
     return send(res, 400, 'INVALID_FILE', "Fayl noto'g'ri yuborildi");
   }
 

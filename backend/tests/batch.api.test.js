@@ -124,7 +124,7 @@ describe('Reyslar, Excel, dashboard, sozlamalar', { skip: enabled ? false : 'TES
       return { ok: true, result: { message_id: 1, date: 0, chat: { id: payload.chat_id, type: 'private' } } };
     });
 
-    const { app } = require('../src/index');
+    const app = require('../src/index');
     server = app.listen(0);
     await new Promise((resolve) => server.once('listening', resolve));
     baseUrl = `http://127.0.0.1:${server.address().port}/api/admin`;
