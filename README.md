@@ -20,8 +20,7 @@ Ikki bozor:
 - [Texnologiyalar va tuzilma](#texnologiyalar-va-tuzilma)
 - [Lokal ishga tushirish](#lokal-ishga-tushirish)
 - [Env o'zgaruvchilar](#env-ozgaruvchilar)
-- [Backend'ni Render'ga joylash](#backendni-renderga-joylash)
-- [Frontend'ni Vercel'ga joylash](#frontendni-vercelga-joylash)
+- [Vercel'ga joylash (backend va frontend)](#vercelga-joylash-backend-va-frontend)
 - [BotFather: Mini App va webhook](#botfather-mini-app-va-webhook)
 - [Admin akkauntlari](#admin-akkauntlari)
 - [Testlar](#testlar)
@@ -34,8 +33,8 @@ Ikki bozor:
 
 | Qism | Texnologiyalar | Deploy |
 |---|---|---|
-| `backend/` | Node.js 20.12+, Express 5, grammY (webhook), PostgreSQL, Sequelize, Zod, JWT, Cloudinary, ExcelJS, pino, Claude API (avto-tarjima) | Render |
-| `frontend/` | Next.js 16 (App Router), TypeScript strict, Tailwind CSS 4, Zustand | Vercel |
+| `backend/` | Node.js 20.12+, Express 5, grammY (webhook), PostgreSQL, Sequelize, Zod, JWT, Cloudinary, ExcelJS, pino, Claude API (avto-tarjima) | Vercel (`floris-api`) |
+| `frontend/` | Next.js 16 (App Router), TypeScript strict, Tailwind CSS 4, Zustand | Vercel (`floris-cosmetics`) |
 
 ```text
 backend/
@@ -123,28 +122,28 @@ Tunnel manzillarini `FRONTEND_URL`, `BACKEND_URL` va `NEXT_PUBLIC_API_URL` ga yo
 
 ## Env o'zgaruvchilar
 
-### Backend (`backend/.env`, Render → Environment)
+### Backend (`backend/.env`, Vercel → `floris-api` → Settings → Environment Variables)
 
 Production'da (`NODE_ENV=production`) ⭐ belgilanganlar majburiy: ular bo'lmasa server ishga tushmaydi va nima yetishmasligini yozadi.
 
 | O'zgaruvchi | Tavsif | Misol |
 |---|---|---|
 | `NODE_ENV` | `development` / `production` / `test` | `production` |
-| `PORT` | Render o'zi beradi | `4000` |
+| `PORT` | faqat lokal server uchun (Vercel'da kerak emas) | `4000` |
 | `LOG_LEVEL` | `info`, `debug` (SQL ham ko'rinadi) | `info` |
 | `DATABASE_URL` | PostgreSQL manzili (majburiy) | `postgresql://user:pass@host/db?sslmode=verify-full` |
 | `DATABASE_SSL` | bulut bazalari uchun `true` | `true` |
-| `BACKEND_URL` ⭐ | backend'ning ommaviy https manzili (webhook) | `https://floris-api.onrender.com` |
-| `FRONTEND_URL` | Mini App/admin manzili: CORS va Mini App tugmasi (https bo'lishi kerak) | `https://floris.vercel.app` |
+| `BACKEND_URL` ⭐ | backend'ning ommaviy https manzili (webhook) | `https://floris-api.vercel.app` |
+| `FRONTEND_URL` | Mini App/admin manzili: CORS va Mini App tugmasi (https bo'lishi kerak) | `https://floris-cosmetics.vercel.app` |
 | `APP_TIMEZONE` | dashboard "bugun"/"bu oy" va sana filtrlari | `Asia/Seoul` yoki `Asia/Tashkent` |
 | `BOT_TOKEN` ⭐ | BotFather tokeni | `123456:ABC...` |
 | `WEBHOOK_SECRET` ⭐ | webhook `secret_token`, 16-256 belgi `A-Z a-z 0-9 _ -` | tasodifiy satr |
 | `INITDATA_MAX_AGE_SEC` | Mini App sessiyasi amal qilish muddati | `86400` |
 | `JWT_SECRET` ⭐ | admin tokenlari uchun, kamida 32 belgi | tasodifiy satr |
 | `JWT_EXPIRES_IN` | admin sessiyasi davomiyligi | `8h` |
-| `CLOUDINARY_CLOUD_NAME` ⭐ | mahsulot rasmlari va yopiq cheklar | |
-| `CLOUDINARY_API_KEY` ⭐ | | |
-| `CLOUDINARY_API_SECRET` ⭐ | | |
+| `CLOUDINARY_CLOUD_NAME` | mahsulot rasmlari va yopiq cheklar. Bo'lmasa yuklash "sozlanmagan" xabarini beradi, qolgan hammasi ishlaydi | |
+| `CLOUDINARY_API_KEY` | | |
+| `CLOUDINARY_API_SECRET` | | |
 | `AI_API_KEY` | ixtiyoriy: "Avto-tarjima" uchun Claude API kaliti ([console.anthropic.com](https://console.anthropic.com) → API Keys). Bo'lmasa tugma o'chadi | `sk-ant-...` |
 | `AI_MODEL` | tarjima modeli | `claude-haiku-5-5` |
 | `ADMIN_LOGIN`, `ADMIN_PASSWORD` | faqat `npm run db:seed` uchun: birinchi owner | `owner` |
@@ -160,44 +159,60 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 
 | O'zgaruvchi | Tavsif |
 |---|---|
-| `NEXT_PUBLIC_API_URL` | backend manzili, masalan `https://floris-api.onrender.com`. Frontendda boshqa hech qanday kalit yo'q. |
+| `NEXT_PUBLIC_API_URL` | backend manzili, masalan `https://floris-api.vercel.app`. Frontendda boshqa hech qanday kalit yo'q. |
 
 ---
 
-## Backend'ni Render'ga joylash
+## Vercel'ga joylash (backend va frontend)
 
-1. Render → **New → Web Service** → GitHub repo'ni ulang.
-2. Sozlamalar:
-   - **Root Directory:** `backend`
-   - **Runtime:** Node
-   - **Build Command:** `npm ci`
-   - **Start Command:** `npm run db:migrate && npm start` (migratsiyalar har deploy'da xavfsiz qayta tekshiriladi)
-   - **Health Check Path:** `/health`
-   - **Region:** Neon bazasiga yaqin hudud (masalan, Singapore)
-3. **Environment** bo'limiga yuqoridagi backend o'zgaruvchilarini kiriting. `BACKEND_URL` ni servis yaratilgandan keyin Render bergan manzil bilan to'ldiring va qayta deploy qiling.
-4. Birinchi marta `npm run db:seed` ni bir marta ishga tushiring: Render Shell'da yoki lokal kompyuterdan `DATABASE_URL` ni production bazaga qaratib.
-5. Tekshirish: `https://<backend>/health` → `{"status":"ok","db":"up"}`.
+Bitta GitHub repo'dan ikkita Vercel loyihasi deploy qilinadi. `main` ga har push'da ikkalasi ham avtomatik yangilanadi.
 
-> **Eslatma:** Render'ning bepul tarifida servis 15 daqiqa so'rov bo'lmasa "uxlaydi" va birinchi so'rov ~1 daqiqa kechikadi. Telegram webhook'ni qayta yuboradi, xabar yo'qolmaydi, lekin mijoz kechikishni sezadi. Doimiy ishlashi uchun pullik (Starter) tarif tavsiya etiladi.
+| Vercel loyihasi | Root Directory | Framework | Manzil |
+|---|---|---|---|
+| `floris-api` | `backend` | Express | https://floris-api.vercel.app |
+| `floris-cosmetics` | `frontend` | Next.js | https://floris-cosmetics.vercel.app |
 
----
+**Backend (`floris-api`)** Vercel'da bitta funksiya sifatida ishlaydi (`src/index.js` `module.exports = app` qiladi). Shu sababli:
 
-## Frontend'ni Vercel'ga joylash
+- **So'rov hajmi 4.5 MB gacha.** Chek va mahsulot rasmlari brauzerda siqilib yuklanadi (4 MB chegara), mahsulot rasmlari bittadan yuboriladi.
+- **Javobdan keyingi Telegram xabarlari** `@vercel/functions` `waitUntil` orqali yuboriladi, funksiya ular tugaguncha to'xtamaydi.
+- **Server "ishga tushish" bosqichi yo'q,** shuning uchun webhook, bot buyruqlari va menyu tugmasi deploy'dan keyin bir marta qo'lda o'rnatiladi (pastda, `npm run bot:setup`).
+- **Migratsiyalar** build paytida ishlamaydi: sxema o'zgarsa, lokal kompyuterdan production bazaga qarab `npm run db:migrate` ni ishga tushiring.
 
-1. Vercel → **Add New → Project** → GitHub repo'ni tanlang.
-2. **Root Directory:** `frontend`, Framework: **Next.js** (avtomatik aniqlanadi).
-3. **Environment Variables:** `NEXT_PUBLIC_API_URL=https://<backend>.onrender.com`.
-4. Deploy'dan keyin Vercel manzilini (`https://<loyiha>.vercel.app`) Render'dagi `FRONTEND_URL` ga yozing va backend'ni qayta deploy qiling. Bu CORS ruxsati va bot'dagi "🛍 Do'konni ochish" tugmasi uchun kerak.
+Yangi Vercel akkauntida noldan sozlash (CLI bilan):
+
+```powershell
+vercel project create floris-api
+vercel project update floris-api --root-directory backend --framework express --yes
+vercel project create floris-cosmetics
+vercel project update floris-cosmetics --root-directory frontend --framework nextjs --yes
+```
+
+Keyin Vercel dashboard'da har ikkala loyihani GitHub repo'ga ulang (**Settings → Git**) va env o'zgaruvchilarini kiriting:
+backend uchun yuqoridagi jadval (Production), frontend uchun `NEXT_PUBLIC_API_URL`. Env o'zgargandan keyin **Redeploy** qiling.
+
+Tekshirish: `https://floris-api.vercel.app/health` → `{"status":"ok","db":"up"}`.
+
+Baza birinchi marta ishlatilayotgan bo'lsa, lokal kompyuterdan bir marta `npm run db:migrate` va `npm run db:seed` (`DATABASE_URL` production bazaga qaratilgan holda).
 
 ---
 
 ## BotFather: Mini App va webhook
 
-**Webhook va buyruqlarni qo'lda sozlash shart emas.** Backend ishga tushganda (production'da `BACKEND_URL` va `WEBHOOK_SECRET` bo'lsa) o'zi:
+**Deploy'dan keyin bir marta** (va `BACKEND_URL`, `FRONTEND_URL` yoki bot tokeni o'zgarsa) lokal kompyuterdan ishga tushiring. `backend/.env` da production qiymatlari bo'lishi kerak (`BOT_TOKEN`, `WEBHOOK_SECRET`, `BACKEND_URL=https://floris-api.vercel.app`, `FRONTEND_URL=https://floris-cosmetics.vercel.app`):
+
+```powershell
+cd backend
+npm run bot:setup
+```
+
+Bu buyruq:
 
 - webhook'ni `https://<backend>/webhook/telegram` ga `secret_token` bilan o'rnatadi;
 - `/start`, `/language`, `/market` buyruqlarini 3 tilda ro'yxatdan o'tkazadi;
-- chat menyusidagi "Do'kon" tugmasini Mini App'ga ulaydi (`FRONTEND_URL` https bo'lsa).
+- chat menyusidagi "Do'kon" tugmasini Mini App'ga ulaydi.
+
+Lokal yoki doimiy serverda (`npm start`) bu ishni server ishga tushganda o'zi qiladi.
 
 BotFather'da qilinadigan ishlar:
 
