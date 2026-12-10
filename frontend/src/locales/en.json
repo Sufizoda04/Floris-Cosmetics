@@ -1,0 +1,177 @@
+{
+  "common": {
+    "brand": "Floris Cosmetics",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "close": "Close",
+    "remove": "Remove",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "pieces": "{count} pcs",
+    "grams": "{weight} g",
+    "kilograms": "{weight} kg"
+  },
+  "nav": {
+    "catalog": "Catalog",
+    "cart": "Cart",
+    "orders": "Orders"
+  },
+  "telegram": {
+    "openTitle": "Open the shop in Telegram",
+    "openHint": "The Floris Cosmetics shop works inside the Telegram bot. Go to the bot and tap «Open the shop»."
+  },
+  "language": {
+    "label": "Language",
+    "uz": "O'zbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "market": {
+    "label": "Region",
+    "KR": "🇰🇷 Within Korea",
+    "UZ": "🇺🇿 To Uzbekistan",
+    "chooseTitle": "Where are you ordering to?",
+    "chooseHint": "Prices and delivery terms depend on the region. You can change it at any time.",
+    "hintKR": "Prices in won (₩), delivery via 택배",
+    "hintUZ": "Prices in sum, cargo included"
+  },
+  "money": {
+    "groupSeparator": ",",
+    "KRW": "₩{amount}",
+    "UZS": "{amount} sum"
+  },
+  "price": {
+    "cargoIncluded": "Price includes cargo",
+    "cargoIncludedShort": "cargo incl."
+  },
+  "catalog": {
+    "searchPlaceholder": "Search products or brands",
+    "allCategories": "All",
+    "allBrands": "All brands",
+    "empty": "Nothing found",
+    "emptyHint": "Try another word or filter",
+    "loadMore": "Show more",
+    "outOfStock": "Sold out",
+    "addToCart": "Add",
+    "inCart": "In cart: {count}"
+  },
+  "product": {
+    "description": "Description",
+    "quantity": "Quantity",
+    "addToCart": "Add to cart · {total}",
+    "updateCart": "Update cart · {total}",
+    "notFound": "Product not found",
+    "outOfStock": "Currently sold out",
+    "left": "{count} in stock",
+    "added": "Added to cart"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "emptyHint": "Add products you like from the catalog",
+    "goToCatalog": "Go to catalog",
+    "subtotal": "Products",
+    "delivery": "Delivery (택배)",
+    "deliveryFree": "Free",
+    "cargoIncluded": "Cargo included in price",
+    "freeDeliveryLeft": "Add {amount} more for free delivery",
+    "weight": "Total weight",
+    "total": "Total",
+    "checkout": "Checkout · {total}",
+    "problemOutOfStock": "Only {available} left",
+    "problemSoldOut": "Sold out",
+    "problemUnavailable": "No longer available",
+    "fixQuantity": "Change to {available}",
+    "fixProblems": "Fix the issues in your cart to continue"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "contact": "Recipient",
+    "name": "Full name",
+    "phone": "Phone",
+    "phonePlaceholderKR": "010-1234-5678",
+    "phonePlaceholderUZ": "+998 90 123 45 67",
+    "city": "City",
+    "cityPlaceholder": "Tashkent",
+    "address": "Address",
+    "addressPlaceholderKR": "Full address in Korea (with 우편번호)",
+    "addressPlaceholderUZ": "Street, building, apartment, landmark",
+    "comment": "Comment (optional)",
+    "delivery": "Delivery",
+    "tekpeInfo": "Via 택배, costs {fee}. Free for orders over {threshold}.",
+    "batchInfo": "«{name}» flight: departs {departure}, estimated arrival {eta}.",
+    "batchNone": "The next cargo flight date will be announced soon.",
+    "summary": "Order",
+    "placeOrder": "Place order · {total}",
+    "errorName": "Enter your name",
+    "errorPhone": "Invalid phone number",
+    "errorCity": "Enter your city",
+    "errorAddress": "Please enter a fuller address",
+    "backToCart": "Back to cart"
+  },
+  "payment": {
+    "title": "Payment",
+    "orderCreated": "Order {orderNumber} has been received!",
+    "instruction": "Transfer {total} to the details below and upload the payment receipt.",
+    "bank": "Bank",
+    "card": "Card / account number",
+    "holder": "Recipient",
+    "copy": "Copy",
+    "copied": "Copied",
+    "requisitesMissing": "Payment details are not set yet. Please contact the shop.",
+    "later": "I'll pay later",
+    "done": "Thank you! You will get a message in the bot once the receipt is checked."
+  },
+  "receipt": {
+    "upload": "Upload receipt",
+    "uploading": "Uploading…",
+    "hint": "Photo (JPG, PNG, HEIC) or PDF, up to 10 MB",
+    "sent": "Receipt sent, under review"
+  },
+  "orders": {
+    "title": "My orders",
+    "empty": "No orders yet",
+    "emptyHint": "Start your first order from the catalog",
+    "items": "{count} items",
+    "tracking": "송장번호",
+    "batch": "Flight: {name}",
+    "eta": "Estimated arrival: {date}",
+    "rejected": "Payment rejected: {reason}",
+    "payNow": "Pay and upload receipt",
+    "hidePayment": "Hide"
+  },
+  "status": {
+    "payment": {
+      "pending": "Awaiting payment",
+      "review": "Receipt under review",
+      "paid": "Paid",
+      "rejected": "Payment rejected"
+    },
+    "delivery": {
+      "new": "New",
+      "packed": "Packed",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "in_batch": "Added to flight",
+      "arrived": "Arrived",
+      "handed_over": "Handed over"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Check your internet connection.",
+    "INIT_DATA_MISSING": "Open the shop inside Telegram.",
+    "INIT_DATA_INVALID": "Telegram data could not be verified. Reopen the Mini App.",
+    "INIT_DATA_EXPIRED": "Your session has expired. Close and reopen the Mini App.",
+    "CART_INVALID": "Some products in your cart are sold out. Please check your cart.",
+    "PRODUCT_NOT_FOUND": "Product not found.",
+    "ORDER_NOT_FOUND": "Order not found.",
+    "RECEIPT_NOT_ALLOWED": "A receipt for this order has already been sent.",
+    "RECEIPT_REQUIRED": "Choose a receipt file.",
+    "FILE_TOO_LARGE": "The file is too large (up to 10 MB).",
+    "INVALID_FILE_TYPE": "Only a photo or PDF can be uploaded.",
+    "UPLOAD_NOT_CONFIGURED": "Receipt upload is temporarily unavailable. Please try again later from the «Orders» tab.",
+    "UPLOAD_FAILED": "The file could not be uploaded. Please try again.",
+    "VALIDATION_ERROR": "Please check the entered data."
+  }
+}

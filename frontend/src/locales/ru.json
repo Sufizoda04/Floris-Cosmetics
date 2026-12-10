@@ -1,0 +1,177 @@
+{
+  "common": {
+    "brand": "Floris Cosmetics",
+    "loading": "Загрузка…",
+    "retry": "Повторить",
+    "close": "Закрыть",
+    "remove": "Удалить",
+    "decrease": "Уменьшить",
+    "increase": "Увеличить",
+    "pieces": "{count} шт.",
+    "grams": "{weight} г",
+    "kilograms": "{weight} кг"
+  },
+  "nav": {
+    "catalog": "Каталог",
+    "cart": "Корзина",
+    "orders": "Заказы"
+  },
+  "telegram": {
+    "openTitle": "Откройте магазин в Telegram",
+    "openHint": "Магазин Floris Cosmetics работает внутри Telegram-бота. Перейдите в бот и нажмите «Открыть магазин»."
+  },
+  "language": {
+    "label": "Язык",
+    "uz": "O'zbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "market": {
+    "label": "Регион",
+    "KR": "🇰🇷 По Корее",
+    "UZ": "🇺🇿 В Узбекистан",
+    "chooseTitle": "Куда вы заказываете?",
+    "chooseHint": "Цена и условия доставки зависят от выбранного региона. Его можно изменить в любое время.",
+    "hintKR": "Цены в вонах (₩), доставка через 택배",
+    "hintUZ": "Цены в сумах, карго включено в цену"
+  },
+  "money": {
+    "groupSeparator": "\u00a0",
+    "KRW": "{amount} ₩",
+    "UZS": "{amount} сум"
+  },
+  "price": {
+    "cargoIncluded": "Цена с учётом карго",
+    "cargoIncludedShort": "с карго"
+  },
+  "catalog": {
+    "searchPlaceholder": "Поиск товара или бренда",
+    "allCategories": "Все",
+    "allBrands": "Все бренды",
+    "empty": "Ничего не найдено",
+    "emptyHint": "Попробуйте другое слово или фильтр",
+    "loadMore": "Показать ещё",
+    "outOfStock": "Нет в наличии",
+    "addToCart": "В корзину",
+    "inCart": "В корзине: {count}"
+  },
+  "product": {
+    "description": "Описание",
+    "quantity": "Количество",
+    "addToCart": "В корзину · {total}",
+    "updateCart": "Обновить корзину · {total}",
+    "notFound": "Товар не найден",
+    "outOfStock": "Временно нет в наличии",
+    "left": "На складе {count} шт.",
+    "added": "Добавлено в корзину"
+  },
+  "cart": {
+    "title": "Корзина",
+    "empty": "Корзина пуста",
+    "emptyHint": "Добавьте понравившиеся товары из каталога",
+    "goToCatalog": "Перейти в каталог",
+    "subtotal": "Товары",
+    "delivery": "Доставка (택배)",
+    "deliveryFree": "Бесплатно",
+    "cargoIncluded": "Карго включено в цену",
+    "freeDeliveryLeft": "Добавьте товаров ещё на {amount} — доставка будет бесплатной",
+    "weight": "Общий вес",
+    "total": "Итого",
+    "checkout": "Оформить · {total}",
+    "problemOutOfStock": "Осталось только {available} шт.",
+    "problemSoldOut": "Нет в наличии",
+    "problemUnavailable": "Товар недоступен",
+    "fixQuantity": "Изменить на {available}",
+    "fixProblems": "Исправьте ошибки в корзине, чтобы продолжить"
+  },
+  "checkout": {
+    "title": "Оформление",
+    "contact": "Получатель",
+    "name": "Имя и фамилия",
+    "phone": "Телефон",
+    "phonePlaceholderKR": "010-1234-5678",
+    "phonePlaceholderUZ": "+998 90 123 45 67",
+    "city": "Город",
+    "cityPlaceholder": "Ташкент",
+    "address": "Адрес",
+    "addressPlaceholderKR": "Полный адрес в Корее (с 우편번호)",
+    "addressPlaceholderUZ": "Улица, дом, квартира, ориентир",
+    "comment": "Комментарий (необязательно)",
+    "delivery": "Доставка",
+    "tekpeInfo": "Через 택배, стоимость {fee}. Бесплатно при заказе от {threshold}.",
+    "batchInfo": "Рейс «{name}»: отправка {departure}, ориентировочное прибытие {eta}.",
+    "batchNone": "Дата следующего карго-рейса будет объявлена в ближайшее время.",
+    "summary": "Заказ",
+    "placeOrder": "Оформить заказ · {total}",
+    "errorName": "Введите имя",
+    "errorPhone": "Неверный номер телефона",
+    "errorCity": "Введите город",
+    "errorAddress": "Укажите адрес подробнее",
+    "backToCart": "Вернуться в корзину"
+  },
+  "payment": {
+    "title": "Оплата",
+    "orderCreated": "Заказ {orderNumber} принят!",
+    "instruction": "Переведите {total} по реквизитам ниже и загрузите чек об оплате.",
+    "bank": "Банк",
+    "card": "Номер карты / счёта",
+    "holder": "Получатель",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "requisitesMissing": "Реквизиты ещё не указаны. Пожалуйста, свяжитесь с магазином.",
+    "later": "Оплачу позже",
+    "done": "Спасибо! После проверки чека вы получите сообщение в боте."
+  },
+  "receipt": {
+    "upload": "Загрузить чек",
+    "uploading": "Загрузка…",
+    "hint": "Фото (JPG, PNG, HEIC) или PDF, до 10 МБ",
+    "sent": "Чек отправлен, идёт проверка"
+  },
+  "orders": {
+    "title": "Мои заказы",
+    "empty": "Заказов пока нет",
+    "emptyHint": "Начните первый заказ из каталога",
+    "items": "Товаров: {count}",
+    "tracking": "송장번호",
+    "batch": "Рейс: {name}",
+    "eta": "Ориентировочное прибытие: {date}",
+    "rejected": "Оплата отклонена: {reason}",
+    "payNow": "Оплатить и загрузить чек",
+    "hidePayment": "Скрыть"
+  },
+  "status": {
+    "payment": {
+      "pending": "Ожидает оплаты",
+      "review": "Чек на проверке",
+      "paid": "Оплачен",
+      "rejected": "Оплата отклонена"
+    },
+    "delivery": {
+      "new": "Новый",
+      "packed": "Упакован",
+      "shipped": "Отправлен",
+      "delivered": "Доставлен",
+      "in_batch": "Добавлен в рейс",
+      "arrived": "Прибыл",
+      "handed_over": "Вручён"
+    }
+  },
+  "errors": {
+    "generic": "Произошла ошибка. Попробуйте ещё раз.",
+    "network": "Проверьте подключение к интернету.",
+    "INIT_DATA_MISSING": "Откройте магазин внутри Telegram.",
+    "INIT_DATA_INVALID": "Не удалось подтвердить данные Telegram. Откройте Mini App заново.",
+    "INIT_DATA_EXPIRED": "Сессия устарела. Закройте и снова откройте Mini App.",
+    "CART_INVALID": "Некоторые товары в корзине закончились. Проверьте корзину.",
+    "PRODUCT_NOT_FOUND": "Товар не найден.",
+    "ORDER_NOT_FOUND": "Заказ не найден.",
+    "RECEIPT_NOT_ALLOWED": "Чек для этого заказа уже отправлен.",
+    "RECEIPT_REQUIRED": "Выберите файл чека.",
+    "FILE_TOO_LARGE": "Файл слишком большой (до 10 МБ).",
+    "INVALID_FILE_TYPE": "Можно загрузить только фото или PDF.",
+    "UPLOAD_NOT_CONFIGURED": "Загрузка чеков временно не работает. Попробуйте позже в разделе «Заказы».",
+    "UPLOAD_FAILED": "Не удалось загрузить файл. Попробуйте ещё раз.",
+    "VALIDATION_ERROR": "Проверьте введённые данные."
+  }
+}

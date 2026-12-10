@@ -1,0 +1,92 @@
+{
+  "language": {
+    "name": "🇷🇺 Русский",
+    "prompt": "🌐 Выберите язык",
+    "changed": "✅ Язык: Русский"
+  },
+  "market": {
+    "prompt": "📍 Куда вы заказываете?",
+    "KR": "🇰🇷 По Корее",
+    "UZ": "🇺🇿 В Узбекистан",
+    "changed": "✅ Регион: {market}",
+    "hintKR": "Цены в вонах (₩), доставка через 택배.",
+    "hintUZ": "Цены в сумах, карго уже включено в цену. Доставка карго-рейсами."
+  },
+  "menu": {
+    "welcome": "🌸 Добро пожаловать в <b>Floris Cosmetics</b>!\nКорейская косметика.\n\n{market}\n{hint}",
+    "openShop": "🛍 Открыть магазин",
+    "menuButton": "Магазин",
+    "changeLanguage": "🌐 Язык",
+    "changeMarket": "📍 Регион",
+    "shopUnavailable": "🛠 Магазин скоро откроется.",
+    "fallback": "Чтобы оформить заказ, откройте магазин 👇"
+  },
+  "commands": {
+    "start": "Главное меню",
+    "language": "Сменить язык",
+    "market": "Сменить регион"
+  },
+  "money": {
+    "groupSeparator": " ",
+    "KRW": "{amount} ₩",
+    "UZS": "{amount} сум"
+  },
+  "notify": {
+    "orderCreated": "🧾 <b>Ваш заказ {orderNumber} принят</b>\nСумма: <b>{total}</b>\n\nОплатите заказ и загрузите чек в магазине.",
+    "paymentApproved": "✅ <b>{orderNumber}</b>: оплата подтверждена. Спасибо!",
+    "paymentRejected": "❌ <b>{orderNumber}</b>: оплата отклонена.\nПричина: {reason}\n\nПожалуйста, загрузите правильный чек ещё раз.",
+    "orderShipped": "📦 <b>{orderNumber}</b> отправлен.\n송장번호: <code>{trackingNumber}</code>",
+    "batchAssigned": "🧳 <b>{orderNumber}</b> добавлен в рейс «{batchName}».\nОтправка: {departureDate}, ориентировочное прибытие: {etaDate}.",
+    "batchShipped": "✈️ <b>{orderNumber}</b> отправлен рейсом «{batchName}».\nОриентировочное прибытие: {etaDate}.",
+    "batchArrived": "🛬 <b>{orderNumber}</b> прибыл в Узбекистан. Скоро мы с вами свяжемся.",
+    "batchDistributed": "🎉 <b>{orderNumber}</b> вручён. Спасибо за покупку!"
+  },
+  "admin": {
+    "newOrder": "🆕 <b>Новый заказ {orderNumber}</b>\nРегион: {market}\nКлиент: {customerName}, {phone}\nСумма: <b>{total}</b>",
+    "newReceipt": "🧾 <b>{orderNumber}</b>: загружен новый чек, ожидает проверки.\nКлиент: {customerName}\nСумма: <b>{total}</b>",
+    "openInPanel": "Открыть в админ-панели"
+  },
+  "batchStatus": {
+    "collecting": "Сборка",
+    "shipped": "Отправлен",
+    "arrived": "Прибыл",
+    "distributed": "Выдан"
+  },
+  "deliveryStatus": {
+    "new": "Новый",
+    "packed": "Упакован",
+    "shipped": "Отправлен",
+    "delivered": "Доставлен",
+    "in_batch": "В рейсе",
+    "arrived": "Прибыл",
+    "handed_over": "Вручён"
+  },
+  "export": {
+    "sheetPickList": "Список сборки",
+    "sheetCustomers": "Клиенты",
+    "sheetSummary": "Рейс",
+    "index": "№",
+    "brand": "Бренд",
+    "product": "Товар",
+    "quantity": "Кол-во",
+    "unitWeight": "1 шт. (г)",
+    "totalWeight": "Общий вес (г)",
+    "order": "Заказ",
+    "customer": "Клиент",
+    "phone": "Телефон",
+    "city": "Город",
+    "address": "Адрес",
+    "items": "Товары",
+    "amount": "Сумма (сум)",
+    "status": "Статус",
+    "total": "Итого",
+    "batchName": "Рейс",
+    "departure": "Дата отправки",
+    "eta": "Ориентировочное прибытие",
+    "batchStatus": "Статус рейса",
+    "ordersCount": "Заказов",
+    "itemsCount": "Товаров",
+    "weightKg": "Общий вес (кг)",
+    "amountTotal": "Общая сумма (сум)"
+  }
+}

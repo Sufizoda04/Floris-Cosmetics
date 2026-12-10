@@ -1,0 +1,92 @@
+{
+  "language": {
+    "name": "🇺🇿 O'zbekcha",
+    "prompt": "🌐 Tilni tanlang",
+    "changed": "✅ Til: O'zbekcha"
+  },
+  "market": {
+    "prompt": "📍 Qayerga buyurtma berasiz?",
+    "KR": "🇰🇷 Koreya ichida",
+    "UZ": "🇺🇿 O'zbekistonga",
+    "changed": "✅ Bozor: {market}",
+    "hintKR": "Narxlar vonda (₩), yetkazish 택배 orqali.",
+    "hintUZ": "Narxlar so'mda, kargo narxga kiritilgan. Yetkazish kargo reyslari orqali."
+  },
+  "menu": {
+    "welcome": "🌸 <b>Floris Cosmetics</b> ga xush kelibsiz!\nKoreya kosmetikasi.\n\n{market}\n{hint}",
+    "openShop": "🛍 Do'konni ochish",
+    "menuButton": "Do'kon",
+    "changeLanguage": "🌐 Til",
+    "changeMarket": "📍 Bozor",
+    "shopUnavailable": "🛠 Do'kon tez orada ochiladi.",
+    "fallback": "Buyurtma berish uchun do'konni oching 👇"
+  },
+  "commands": {
+    "start": "Bosh menyu",
+    "language": "Tilni o'zgartirish",
+    "market": "Bozorni o'zgartirish"
+  },
+  "money": {
+    "groupSeparator": " ",
+    "KRW": "{amount} ₩",
+    "UZS": "{amount} so'm"
+  },
+  "notify": {
+    "orderCreated": "🧾 <b>{orderNumber} buyurtmangiz qabul qilindi</b>\nSumma: <b>{total}</b>\n\nTo'lovni amalga oshirib, chekni do'konda yuklang.",
+    "paymentApproved": "✅ <b>{orderNumber}</b>: to'lov tasdiqlandi. Rahmat!",
+    "paymentRejected": "❌ <b>{orderNumber}</b>: to'lov rad etildi.\nSabab: {reason}\n\nIltimos, to'g'ri chekni qayta yuklang.",
+    "orderShipped": "📦 <b>{orderNumber}</b> jo'natildi.\n송장번호: <code>{trackingNumber}</code>",
+    "batchAssigned": "🧳 <b>{orderNumber}</b> «{batchName}» reysiga qo'shildi.\nJo'nash: {departureDate}, taxminiy yetib borish: {etaDate}.",
+    "batchShipped": "✈️ <b>{orderNumber}</b> «{batchName}» reysi bilan jo'natildi.\nTaxminiy yetib borish: {etaDate}.",
+    "batchArrived": "🛬 <b>{orderNumber}</b> O'zbekistonga yetib keldi. Tez orada siz bilan bog'lanamiz.",
+    "batchDistributed": "🎉 <b>{orderNumber}</b> topshirildi. Xaridingiz uchun rahmat!"
+  },
+  "admin": {
+    "newOrder": "🆕 <b>Yangi buyurtma {orderNumber}</b>\nBozor: {market}\nMijoz: {customerName}, {phone}\nSumma: <b>{total}</b>",
+    "newReceipt": "🧾 <b>{orderNumber}</b>: yangi chek yuklandi, tasdiqlash kutilmoqda.\nMijoz: {customerName}\nSumma: <b>{total}</b>",
+    "openInPanel": "Admin panelda ochish"
+  },
+  "batchStatus": {
+    "collecting": "Yig'ilmoqda",
+    "shipped": "Jo'natildi",
+    "arrived": "Yetib keldi",
+    "distributed": "Tarqatildi"
+  },
+  "deliveryStatus": {
+    "new": "Yangi",
+    "packed": "Qadoqlandi",
+    "shipped": "Jo'natildi",
+    "delivered": "Yetkazildi",
+    "in_batch": "Reysda",
+    "arrived": "Yetib keldi",
+    "handed_over": "Topshirildi"
+  },
+  "export": {
+    "sheetPickList": "Yig'ish ro'yxati",
+    "sheetCustomers": "Mijozlar",
+    "sheetSummary": "Reys",
+    "index": "№",
+    "brand": "Brend",
+    "product": "Mahsulot",
+    "quantity": "Soni",
+    "unitWeight": "1 dona (g)",
+    "totalWeight": "Jami og'irlik (g)",
+    "order": "Buyurtma",
+    "customer": "Mijoz",
+    "phone": "Telefon",
+    "city": "Shahar",
+    "address": "Manzil",
+    "items": "Mahsulotlar",
+    "amount": "Summa (so'm)",
+    "status": "Holat",
+    "total": "Jami",
+    "batchName": "Reys",
+    "departure": "Jo'nash sanasi",
+    "eta": "Taxminiy yetib borish",
+    "batchStatus": "Reys holati",
+    "ordersCount": "Buyurtmalar soni",
+    "itemsCount": "Mahsulotlar soni",
+    "weightKg": "Umumiy og'irlik (kg)",
+    "amountTotal": "Umumiy summa (so'm)"
+  }
+}

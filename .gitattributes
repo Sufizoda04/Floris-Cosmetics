@@ -1,0 +1,5 @@
+# Barcha matn fayllari repoda LF bilan saqlanadi (Windows'da ishlab, Linux'da (Render/Vercel) deploy)
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.xlsx binary

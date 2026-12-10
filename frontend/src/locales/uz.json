@@ -1,0 +1,177 @@
+{
+  "common": {
+    "brand": "Floris Cosmetics",
+    "loading": "Yuklanmoqda…",
+    "retry": "Qayta urinish",
+    "close": "Yopish",
+    "remove": "O'chirish",
+    "decrease": "Kamaytirish",
+    "increase": "Ko'paytirish",
+    "pieces": "{count} dona",
+    "grams": "{weight} g",
+    "kilograms": "{weight} kg"
+  },
+  "nav": {
+    "catalog": "Katalog",
+    "cart": "Savat",
+    "orders": "Buyurtmalar"
+  },
+  "telegram": {
+    "openTitle": "Do'konni Telegram'da oching",
+    "openHint": "Floris Cosmetics do'koni Telegram bot ichida ishlaydi. Botga o'ting va «Do'konni ochish» tugmasini bosing."
+  },
+  "language": {
+    "label": "Til",
+    "uz": "O'zbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "market": {
+    "label": "Bozor",
+    "KR": "🇰🇷 Koreya ichida",
+    "UZ": "🇺🇿 O'zbekistonga",
+    "chooseTitle": "Qayerga buyurtma berasiz?",
+    "chooseHint": "Narx va yetkazish sharti tanlangan bozorga qarab hisoblanadi. Keyin istalgan vaqtda o'zgartirishingiz mumkin.",
+    "hintKR": "Narxlar vonda (₩), yetkazish 택배 orqali",
+    "hintUZ": "Narxlar so'mda, kargo narxga kiritilgan"
+  },
+  "money": {
+    "groupSeparator": "\u00a0",
+    "KRW": "{amount} ₩",
+    "UZS": "{amount} so'm"
+  },
+  "price": {
+    "cargoIncluded": "Narx kargo bilan birga",
+    "cargoIncludedShort": "kargo bilan"
+  },
+  "catalog": {
+    "searchPlaceholder": "Mahsulot yoki brend qidirish",
+    "allCategories": "Hammasi",
+    "allBrands": "Barcha brendlar",
+    "empty": "Hech narsa topilmadi",
+    "emptyHint": "Boshqa so'z yoki filtr bilan urinib ko'ring",
+    "loadMore": "Yana ko'rsatish",
+    "outOfStock": "Tugagan",
+    "addToCart": "Savatga",
+    "inCart": "Savatda: {count}"
+  },
+  "product": {
+    "description": "Tavsif",
+    "quantity": "Miqdori",
+    "addToCart": "Savatga qo'shish · {total}",
+    "updateCart": "Savatni yangilash · {total}",
+    "notFound": "Mahsulot topilmadi",
+    "outOfStock": "Hozircha tugagan",
+    "left": "Omborda {count} dona",
+    "added": "Savatga qo'shildi"
+  },
+  "cart": {
+    "title": "Savat",
+    "empty": "Savat bo'sh",
+    "emptyHint": "Katalogdan yoqqan mahsulotlarni qo'shing",
+    "goToCatalog": "Katalogga o'tish",
+    "subtotal": "Mahsulotlar",
+    "delivery": "Yetkazish (택배)",
+    "deliveryFree": "Bepul",
+    "cargoIncluded": "Kargo narxga kiritilgan",
+    "freeDeliveryLeft": "Yana {amount} xarid qilsangiz, yetkazish bepul",
+    "weight": "Umumiy og'irlik",
+    "total": "Jami",
+    "checkout": "Rasmiylashtirish · {total}",
+    "problemOutOfStock": "Faqat {available} dona qoldi",
+    "problemSoldOut": "Tugagan",
+    "problemUnavailable": "Mahsulot mavjud emas",
+    "fixQuantity": "{available} taga o'zgartirish",
+    "fixProblems": "Davom etish uchun savatdagi xatolarni tuzating"
+  },
+  "checkout": {
+    "title": "Rasmiylashtirish",
+    "contact": "Qabul qiluvchi",
+    "name": "Ism familiya",
+    "phone": "Telefon",
+    "phonePlaceholderKR": "010-1234-5678",
+    "phonePlaceholderUZ": "+998 90 123 45 67",
+    "city": "Shahar",
+    "cityPlaceholder": "Toshkent",
+    "address": "Manzil",
+    "addressPlaceholderKR": "Koreyadagi to'liq manzil (우편번호 bilan)",
+    "addressPlaceholderUZ": "Ko'cha, uy, xonadon, mo'ljal",
+    "comment": "Izoh (ixtiyoriy)",
+    "delivery": "Yetkazish",
+    "tekpeInfo": "택배 orqali, narxi {fee}. {threshold} dan oshsa bepul.",
+    "batchInfo": "«{name}» reysi: jo'nash {departure}, taxminiy yetib borish {eta}.",
+    "batchNone": "Keyingi kargo reysi sanasi tez orada e'lon qilinadi.",
+    "summary": "Buyurtma",
+    "placeOrder": "Buyurtma berish · {total}",
+    "errorName": "Ismni kiriting",
+    "errorPhone": "Telefon raqami noto'g'ri",
+    "errorCity": "Shaharni kiriting",
+    "errorAddress": "Manzilni to'liqroq kiriting",
+    "backToCart": "Savatga qaytish"
+  },
+  "payment": {
+    "title": "To'lov",
+    "orderCreated": "{orderNumber} buyurtmasi qabul qilindi!",
+    "instruction": "{total} ni quyidagi rekvizitlarga o'tkazing va to'lov chekini yuklang.",
+    "bank": "Bank",
+    "card": "Karta / hisob raqami",
+    "holder": "Qabul qiluvchi",
+    "copy": "Nusxa olish",
+    "copied": "Nusxa olindi",
+    "requisitesMissing": "Rekvizitlar hali kiritilmagan. Iltimos, do'kon bilan bog'laning.",
+    "later": "Keyinroq to'layman",
+    "done": "Rahmat! Chek tekshirilgach, botda xabar olasiz."
+  },
+  "receipt": {
+    "upload": "Chekni yuklash",
+    "uploading": "Yuklanmoqda…",
+    "hint": "Rasm (JPG, PNG, HEIC) yoki PDF, 10 MB gacha",
+    "sent": "Chek yuborildi, tekshirilmoqda"
+  },
+  "orders": {
+    "title": "Mening buyurtmalarim",
+    "empty": "Hali buyurtma yo'q",
+    "emptyHint": "Birinchi buyurtmangizni katalogdan boshlang",
+    "items": "{count} ta mahsulot",
+    "tracking": "송장번호",
+    "batch": "Reys: {name}",
+    "eta": "Taxminiy yetib borish: {date}",
+    "rejected": "To'lov rad etildi: {reason}",
+    "payNow": "To'lash va chek yuklash",
+    "hidePayment": "Yopish"
+  },
+  "status": {
+    "payment": {
+      "pending": "To'lov kutilmoqda",
+      "review": "Chek tekshirilmoqda",
+      "paid": "To'langan",
+      "rejected": "To'lov rad etildi"
+    },
+    "delivery": {
+      "new": "Yangi",
+      "packed": "Qadoqlandi",
+      "shipped": "Jo'natildi",
+      "delivered": "Yetkazildi",
+      "in_batch": "Reysga qo'shildi",
+      "arrived": "Yetib keldi",
+      "handed_over": "Topshirildi"
+    }
+  },
+  "errors": {
+    "generic": "Xatolik yuz berdi. Qayta urinib ko'ring.",
+    "network": "Internet aloqasini tekshiring.",
+    "INIT_DATA_MISSING": "Do'konni Telegram ichida oching.",
+    "INIT_DATA_INVALID": "Telegram ma'lumotlari tasdiqlanmadi. Mini App'ni qayta oching.",
+    "INIT_DATA_EXPIRED": "Sessiya eskirgan. Mini App'ni yopib, qayta oching.",
+    "CART_INVALID": "Savatdagi ba'zi mahsulotlar tugagan. Savatni tekshiring.",
+    "PRODUCT_NOT_FOUND": "Mahsulot topilmadi.",
+    "ORDER_NOT_FOUND": "Buyurtma topilmadi.",
+    "RECEIPT_NOT_ALLOWED": "Bu buyurtma uchun chek allaqachon yuborilgan.",
+    "RECEIPT_REQUIRED": "Chek faylini tanlang.",
+    "FILE_TOO_LARGE": "Fayl juda katta (10 MB gacha).",
+    "INVALID_FILE_TYPE": "Faqat rasm yoki PDF yuklash mumkin.",
+    "UPLOAD_NOT_CONFIGURED": "Chek yuklash vaqtincha ishlamayapti. Keyinroq «Buyurtmalar» bo'limidan qayta urinib ko'ring.",
+    "UPLOAD_FAILED": "Faylni yuklab bo'lmadi. Qayta urinib ko'ring.",
+    "VALIDATION_ERROR": "Ma'lumotlarni tekshiring."
+  }
+}

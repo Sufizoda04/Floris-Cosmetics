@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/*
+ * Floris palitrasi: logodagi chang-pushti (rose gold) va krem.
+ * Telegram temasiga moslashadi: TelegramProvider <html data-theme="light|dark"> o'rnatadi.
+ * Komponentlar faqat semantik ranglarni ishlatadi (bg, surface, ink, rose ...).
+ */
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-ink: var(--app-ink);
+  --color-muted: var(--app-muted);
+  --color-line: var(--app-line);
+  --color-rose: var(--app-rose);
+  --color-rose-soft: var(--app-rose-soft);
+  --color-on-rose: var(--app-on-rose);
+  --color-success: var(--app-success);
+  --color-success-soft: var(--app-success-soft);
+  --color-danger: var(--app-danger);
+  --color-danger-soft: var(--app-danger-soft);
+  --color-warn: var(--app-warn);
+  --color-warn-soft: var(--app-warn-soft);
+}
+
+:root {
+  --app-bg: #fbf6f2;
+  --app-surface: #ffffff;
+  --app-ink: #3a2a2e;
+  --app-muted: #8c7a7e;
+  --app-line: #efe3dd;
+  --app-rose: #b4687a;
+  --app-rose-soft: #f6e4e7;
+  --app-on-rose: #ffffff;
+  --app-success: #4f8a6b;
+  --app-success-soft: #e3f1e8;
+  --app-danger: #c2554d;
+  --app-danger-soft: #f9e3e1;
+  --app-warn: #a8762f;
+  --app-warn-soft: #f8ecd9;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --app-bg: #1c1517;
+  --app-surface: #281f22;
+  --app-ink: #f5ecee;
+  --app-muted: #b3a2a6;
+  --app-line: #3a2e31;
+  --app-rose: #e29cac;
+  --app-rose-soft: #3d272e;
+  --app-on-rose: #2a171d;
+  --app-success: #7cc29b;
+  --app-success-soft: #1f3328;
+  --app-danger: #ef8c84;
+  --app-danger-soft: #3b2220;
+  --app-warn: #e0b16a;
+  --app-warn-soft: #3a2e1c;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--app-bg);
+  color: var(--app-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Cormorant raqamlarni "eski uslubda" chizadi (FC-000001 harfga o'xshaydi): oddiy raqamlar */
+.font-serif {
+  font-variant-numeric: lining-nums;
+}
+
+/* Gorizontal aylantiriladigan qatorlarda scrollbar ko'rinmasin */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pastki navigatsiya va xavfsiz hudud uchun joy */
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
+}

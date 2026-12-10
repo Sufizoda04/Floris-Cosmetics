@@ -1,0 +1,92 @@
+{
+  "language": {
+    "name": "🇬🇧 English",
+    "prompt": "🌐 Choose a language",
+    "changed": "✅ Language: English"
+  },
+  "market": {
+    "prompt": "📍 Where are you ordering to?",
+    "KR": "🇰🇷 Within Korea",
+    "UZ": "🇺🇿 To Uzbekistan",
+    "changed": "✅ Region: {market}",
+    "hintKR": "Prices in won (₩), delivery via 택배.",
+    "hintUZ": "Prices in sum, cargo is included in the price. Delivery by cargo flights."
+  },
+  "menu": {
+    "welcome": "🌸 Welcome to <b>Floris Cosmetics</b>!\nKorean cosmetics.\n\n{market}\n{hint}",
+    "openShop": "🛍 Open the shop",
+    "menuButton": "Shop",
+    "changeLanguage": "🌐 Language",
+    "changeMarket": "📍 Region",
+    "shopUnavailable": "🛠 The shop is opening soon.",
+    "fallback": "Open the shop to place an order 👇"
+  },
+  "commands": {
+    "start": "Main menu",
+    "language": "Change language",
+    "market": "Change region"
+  },
+  "money": {
+    "groupSeparator": ",",
+    "KRW": "₩{amount}",
+    "UZS": "{amount} sum"
+  },
+  "notify": {
+    "orderCreated": "🧾 <b>Your order {orderNumber} has been received</b>\nTotal: <b>{total}</b>\n\nPlease pay and upload the receipt in the shop.",
+    "paymentApproved": "✅ <b>{orderNumber}</b>: payment confirmed. Thank you!",
+    "paymentRejected": "❌ <b>{orderNumber}</b>: payment was rejected.\nReason: {reason}\n\nPlease upload the correct receipt again.",
+    "orderShipped": "📦 <b>{orderNumber}</b> has been shipped.\n송장번호: <code>{trackingNumber}</code>",
+    "batchAssigned": "🧳 <b>{orderNumber}</b> was added to the «{batchName}» flight.\nDeparture: {departureDate}, estimated arrival: {etaDate}.",
+    "batchShipped": "✈️ <b>{orderNumber}</b> has been shipped with the «{batchName}» flight.\nEstimated arrival: {etaDate}.",
+    "batchArrived": "🛬 <b>{orderNumber}</b> has arrived in Uzbekistan. We will contact you soon.",
+    "batchDistributed": "🎉 <b>{orderNumber}</b> has been handed over. Thank you for your purchase!"
+  },
+  "admin": {
+    "newOrder": "🆕 <b>New order {orderNumber}</b>\nRegion: {market}\nCustomer: {customerName}, {phone}\nTotal: <b>{total}</b>",
+    "newReceipt": "🧾 <b>{orderNumber}</b>: a new receipt was uploaded and awaits review.\nCustomer: {customerName}\nTotal: <b>{total}</b>",
+    "openInPanel": "Open in admin panel"
+  },
+  "batchStatus": {
+    "collecting": "Collecting",
+    "shipped": "Shipped",
+    "arrived": "Arrived",
+    "distributed": "Distributed"
+  },
+  "deliveryStatus": {
+    "new": "New",
+    "packed": "Packed",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "in_batch": "In flight",
+    "arrived": "Arrived",
+    "handed_over": "Handed over"
+  },
+  "export": {
+    "sheetPickList": "Pick list",
+    "sheetCustomers": "Customers",
+    "sheetSummary": "Flight",
+    "index": "#",
+    "brand": "Brand",
+    "product": "Product",
+    "quantity": "Qty",
+    "unitWeight": "Unit weight (g)",
+    "totalWeight": "Total weight (g)",
+    "order": "Order",
+    "customer": "Customer",
+    "phone": "Phone",
+    "city": "City",
+    "address": "Address",
+    "items": "Items",
+    "amount": "Amount (sum)",
+    "status": "Status",
+    "total": "Total",
+    "batchName": "Flight",
+    "departure": "Departure date",
+    "eta": "Estimated arrival",
+    "batchStatus": "Flight status",
+    "ordersCount": "Orders",
+    "itemsCount": "Items",
+    "weightKg": "Total weight (kg)",
+    "amountTotal": "Total amount (sum)"
+  }
+}

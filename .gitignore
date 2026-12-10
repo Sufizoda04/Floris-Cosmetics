@@ -1,0 +1,18 @@
+# Bog'liqliklar va build natijalari
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Sirlar: hech qachon gitga kirmaydi (namunalar .env.example da)
+.env
+.env.*
+!.env.example
+
+# Lokal vosita sozlamalari va loglar
+.claude/
+*.log
+.DS_Store
+Thumbs.db
