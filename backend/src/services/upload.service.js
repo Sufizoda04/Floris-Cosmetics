@@ -8,7 +8,6 @@
  */
 
 const crypto = require('node:crypto');
-const { v2: cloudinary } = require('cloudinary');
 const { config } = require('../config/default');
 const { AppError } = require('../middlewares/error.middleware');
 
@@ -35,11 +34,15 @@ function isConfigured() {
   return Boolean(cloudName && apiKey && apiSecret);
 }
 
+/** Cloudinary SDK birinchi yuklashda olinadi (server ishga tushishini sekinlatmaydi). */
+let cloudinary = null;
+
 function client() {
   if (!isConfigured()) {
     throw new AppError('UPLOAD_NOT_CONFIGURED', 'Fayl yuklash hali sozlanmagan', 503);
   }
   if (!configured) {
+    cloudinary = require('cloudinary').v2;
     cloudinary.config({
       cloud_name: config.cloudinary.cloudName,
       api_key: config.cloudinary.apiKey,

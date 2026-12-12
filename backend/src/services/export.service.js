@@ -5,7 +5,6 @@
  * Fayl xotirada yaratiladi (diskka yozilmaydi). Sarlavhalar backend lug'atidan (admin tili: uz).
  */
 
-const ExcelJS = require('exceljs');
 const { t, pickLocalized, formatDate } = require('../utils/i18n');
 
 const LANG = 'uz';
@@ -29,6 +28,7 @@ function styleHeader(row) {
  */
 async function buildBatchWorkbook(detail) {
   const { batch, orders, pick_list: pickList, totals } = detail;
+  const ExcelJS = require('exceljs'); // og'ir kutubxona: server ishga tushganda emas, faqat eksportda yuklanadi
   const workbook = new ExcelJS.Workbook();
   workbook.creator = 'Floris Cosmetics';
   workbook.created = new Date();

@@ -53,6 +53,7 @@ beforeEach(() => {
   failPhoto = false;
 
   mock.restoreAll();
+  mock.method(User, 'findOne', async ({ where }) => users.get(where.telegram_id) ?? null);
   mock.method(User, 'findOrCreate', async ({ where, defaults }) => {
     const existing = users.get(where.telegram_id);
     if (existing) return [existing, false];
@@ -314,5 +315,32 @@ describe('himoya va chidamlilik', () => {
   test("FRONTEND_URL https bo'lmasa Mini App tugmasi qo'yilmaydi", () => {
     const keyboard = keyboards.mainMenuKeyboard('uz', 'http://localhost:3000');
     assert.ok(keyboard.inline_keyboard.flat().every((b) => !b.web_app));
+  });
+});
+
+describe('tezlik: ortiqcha so\'rovlar yo\'q', () => {
+  test("mavjud foydalanuvchi /start: bitta SELECT, tranzaksiyali findOrCreate yo'q, menyu qayta o'rnatilmaydi", async () => {
+    users.set('1001', fakeUser({ telegram_id: '1001', language: 'uz', market: 'UZ', first_name: 'Dilnoza', last_name: null, username: null }));
+    await sendText('/start');
+    assert.equal(User.findOne.mock.callCount(), 1);
+    assert.equal(User.findOrCreate.mock.callCount(), 0);
+    assert.equal(sent().length, 1);
+    assert.equal(calls.filter((c) => c.method === 'setMyCommands' || c.method === 'setChatMenuButton').length, 0);
+  });
+
+  test("til tugmasi: Telegram'ga birinchi bo'lib javob beriladi, keyin buyruqlar yangi tilga o'tadi", async () => {
+    users.set('1001', fakeUser({ telegram_id: '1001', language: 'uz', market: 'KR', first_name: 'Dilnoza', last_name: null, username: null }));
+    await pressButton('lang:ru');
+    assert.equal(calls[0].method, 'answerCallbackQuery');
+    assert.equal(users.get('1001').language, 'ru');
+    assert.equal(calls.findLast((c) => c.method === 'setMyCommands').payload.commands[0].description, 'Главное меню');
+  });
+
+  test("bozor tugmasi: birinchi javob, buyruqlar menyusiga tegilmaydi", async () => {
+    users.set('1001', fakeUser({ telegram_id: '1001', language: 'en', market: 'KR', first_name: 'Dilnoza', last_name: null, username: null }));
+    await pressButton('market:UZ');
+    assert.equal(calls[0].method, 'answerCallbackQuery');
+    assert.equal(users.get('1001').market, 'UZ');
+    assert.equal(calls.filter((c) => c.method === 'setMyCommands').length, 0);
   });
 });

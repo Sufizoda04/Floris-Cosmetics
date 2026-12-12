@@ -176,6 +176,7 @@ Bitta GitHub repo'dan ikkita Vercel loyihasi deploy qilinadi. `main` ga har push
 
 - **So'rov hajmi 4.5 MB gacha.** Chek va mahsulot rasmlari brauzerda siqilib yuklanadi (4 MB chegara), mahsulot rasmlari bittadan yuboriladi.
 - **Javobdan keyingi Telegram xabarlari** `@vercel/functions` `waitUntil` orqali yuboriladi, funksiya ular tugaguncha to'xtamaydi.
+- **Mintaqa (region) tezlik uchun muhim.** `backend/vercel.json` → `sin1` (Singapur): server Neon bazasi (`ap-southeast-1`) bilan bir joyda, bazaga har murojaat ~1–2 ms. `frontend/vercel.json` → `icn1` (Seul): foydalanuvchilarga eng yaqin. Neon bazasi boshqa mintaqaga ko'chirilsa, `backend/vercel.json` ham o'zgartirilsin.
 - **Server "ishga tushish" bosqichi yo'q,** shuning uchun webhook, bot buyruqlari va menyu tugmasi deploy'dan keyin bir marta qo'lda o'rnatiladi (pastda, `npm run bot:setup`).
 - **Migratsiyalar** build paytida ishlamaydi: sxema o'zgarsa, lokal kompyuterdan production bazaga qarab `npm run db:migrate` ni ishga tushiring.
 

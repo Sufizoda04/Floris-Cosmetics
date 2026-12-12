@@ -10,7 +10,11 @@ const dbOptions = Object.freeze({
   dialect: 'postgres',
   // Vercel bundler dinamik require('pg') ni ko'rmaydi: modul aniq beriladi
   dialectModule: pg,
-  dialectOptions: config.db.ssl ? { ssl: { require: true, rejectUnauthorized: true } } : {},
+  dialectOptions: {
+    ...(config.db.ssl ? { ssl: { require: true, rejectUnauthorized: true } } : {}),
+    // Uzilib qolgan ulanish tezroq aniqlanadi
+    keepAlive: true,
+  },
   define: {
     underscored: true,
     timestamps: true,
@@ -19,13 +23,34 @@ const dbOptions = Object.freeze({
     // Serverless'da har bir funksiya nusxasi o'z ulanishlarini ochadi: kichik pool
     max: config.serverless ? 3 : 10,
     min: 0,
-    idle: 10_000,
+    // Yangi ulanish (TLS + parol tekshiruvi) bir necha borib-kelish oladi: bo'sh ulanishni 4 daqiqa saqlaymiz.
+    // Neon bepul bazasi 5 daqiqa ishlatilmasa uxlaydi, undan oldinroq o'zimiz yopamiz.
+    idle: 240_000,
+    evict: 30_000,
     acquire: 30_000,
   },
 });
 
+/**
+ * Ulanish uzilgan bo'lsa (baza uxlab qolgan, server funksiyasi muzlatilgan va h.k.) so'rov yangi
+ * ulanish bilan qayta yuboriladi. Faqat ulanish xatolari: SQL xatolari qayta urinilmaydi.
+ */
+const CONNECTION_RETRY = Object.freeze({
+  max: 3,
+  match: [
+    /Connection terminated/i,
+    /terminating connection/i,
+    /Connection closed/i,
+    /not queryable/i, // pg: "Client has encountered a connection error and is not queryable"
+    /ECONNRESET/,
+    /EPIPE/,
+    /ETIMEDOUT/,
+  ],
+});
+
 const sequelize = new Sequelize(config.db.url, {
   ...dbOptions,
+  retry: CONNECTION_RETRY,
   logging: (sql) => logger.debug({ sql }, 'sql'),
 });
 

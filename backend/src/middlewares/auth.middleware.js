@@ -17,16 +17,18 @@ async function findOrCreateTelegramUser(from) {
     username: from.username ? from.username.slice(0, 64) : null,
   };
 
-  const [user, created] = await User.findOrCreate({
-    where: { telegram_id: String(from.id) },
-    defaults: profile,
-  });
+  const where = { telegram_id: String(from.id) };
 
-  if (!created) {
-    // Telegram profili o'zgargan bo'lsa yangilaymiz (til va bozorga tegilmaydi)
-    const changes = Object.fromEntries(Object.entries(profile).filter(([key, value]) => user[key] !== value));
-    if (Object.keys(changes).length > 0) await user.update(changes);
+  // Odatiy holat: foydalanuvchi bor, bitta SELECT. (findOrCreate har safar tranzaksiya ochib 3 ta so'rov yuboradi.)
+  let user = await User.findOne({ where });
+  if (!user) {
+    // Yangi foydalanuvchi: findOrCreate bir vaqtdagi ikki so'rovda ham bitta yozuv yaratadi
+    [user] = await User.findOrCreate({ where, defaults: profile });
   }
+
+  // Telegram profili o'zgargan bo'lsa yangilaymiz (til va bozorga tegilmaydi)
+  const changes = Object.fromEntries(Object.entries(profile).filter(([key, value]) => user[key] !== value));
+  if (Object.keys(changes).length > 0) await user.update(changes);
 
   return user;
 }

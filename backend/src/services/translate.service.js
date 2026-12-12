@@ -6,14 +6,21 @@
  * Natija faqat formaga qo'yiladi: admin tekshirib, o'zi saqlaydi.
  */
 
-const Anthropic = require('@anthropic-ai/sdk');
-const { zodOutputFormat } = require('@anthropic-ai/sdk/helpers/zod');
 const { z } = require('zod');
 const { config } = require('../config/default');
 const logger = require('../utils/logger');
 const { AppError } = require('../middlewares/error.middleware');
 
-const AnthropicClient = Anthropic.default ?? Anthropic;
+/** Claude SDK og'ir: server ishga tushganda emas, birinchi tarjimada yuklanadi. */
+let sdk = null;
+function loadSdk() {
+  if (!sdk) {
+    const Anthropic = require('@anthropic-ai/sdk');
+    const { zodOutputFormat } = require('@anthropic-ai/sdk/helpers/zod');
+    sdk = { Client: Anthropic.default ?? Anthropic, zodOutputFormat };
+  }
+  return sdk;
+}
 
 const TranslationSchema = z.object({
   name_ru: z.string(),
@@ -37,7 +44,7 @@ function getClient() {
   if (!config.ai.apiKey) {
     throw new AppError('TRANSLATE_NOT_CONFIGURED', "Avto-tarjima sozlanmagan (AI_API_KEY yo'q)", 503);
   }
-  client ??= new AnthropicClient({ apiKey: config.ai.apiKey, timeout: 60_000, maxRetries: 2 });
+  client ??= new (loadSdk().Client)({ apiKey: config.ai.apiKey, timeout: 60_000, maxRetries: 2 });
   return client;
 }
 
@@ -47,6 +54,7 @@ function getClient() {
  */
 async function translateProductText({ name, description = '' }) {
   const anthropic = getClient();
+  const { Client, zodOutputFormat } = loadSdk();
 
   let response;
   try {
@@ -58,7 +66,7 @@ async function translateProductText({ name, description = '' }) {
       messages: [{ role: 'user', content: JSON.stringify({ name, description }) }],
     });
   } catch (err) {
-    if (err instanceof AnthropicClient.APIError) {
+    if (err instanceof Client.APIError) {
       logger.error({ status: err.status, message: err.message }, 'Claude API xatosi (tarjima)');
     } else {
       logger.error({ err }, 'Tarjima so\'rovida xatolik');

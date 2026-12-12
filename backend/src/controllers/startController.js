@@ -97,7 +97,6 @@ async function sendMainMenu(ctx) {
   } else {
     await ctx.reply(text, extra); // lokal (http) manzildagi rasmni Telegram ololmaydi
   }
-  await syncChatLanguage(ctx, lang);
 }
 
 /** Onboarding'ning keyingi qadamini ko'rsatadi. */
@@ -121,20 +120,26 @@ async function handleMarketCommand(ctx) {
   await askMarket(ctx);
 }
 
+// Tugma bosilganda avval Telegram'ga javob beramiz (tugmadagi aylanish darhol to'xtaydi),
+// bazaga yozish va xabarni tahrirlash esa bir vaqtda bajariladi.
+
 async function handleLanguageSelected(ctx) {
   const lang = ctx.match[1];
-  await ctx.dbUser.update({ language: lang });
   await ctx.answerCallbackQuery();
-  await safeEditText(ctx, t(lang, 'language.changed'));
+  await Promise.all([ctx.dbUser.update({ language: lang }), safeEditText(ctx, t(lang, 'language.changed'))]);
   await continueOnboarding(ctx);
+  // Buyruqlar va menyu tugmasi faqat til o'zgarganda yangilanadi (har /start da emas)
+  await syncChatLanguage(ctx, lang);
 }
 
 async function handleMarketSelected(ctx) {
   const market = ctx.match[1];
-  await ctx.dbUser.update({ market });
   await ctx.answerCallbackQuery();
   const lang = userLanguage(ctx);
-  await safeEditText(ctx, t(lang, 'market.changed', { market: t(lang, `market.${market}`) }));
+  await Promise.all([
+    ctx.dbUser.update({ market }),
+    safeEditText(ctx, t(lang, 'market.changed', { market: t(lang, `market.${market}`) })),
+  ]);
   await continueOnboarding(ctx);
 }
 
